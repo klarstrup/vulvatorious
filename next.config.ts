@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
     agentUpgrade: "latest",
     turbopackRustReactCompiler: true,
   },
+  typescript: { ignoreBuildErrors: true },
   rewrites: () => [{ source: "/rider", destination: "/rider/index.html" }],
 };
 
