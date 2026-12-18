@@ -131,9 +131,9 @@ export namespace Songkick {
   }
 
   export interface Start {
-    time: string;
+    time: string | null;
     date: string;
-    datetime: string;
+    datetime: string | null;
   }
 
   export interface VenueDetails {

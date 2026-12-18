@@ -2,10 +2,10 @@ import { cacheLife } from "next/cache";
 import Image from "next/image";
 import { Fragment } from "react";
 import vulvaVLogo from "../public/vulvatorious_v_logo.png";
-import { Songkick } from "./songkick";
-import { getTicketLink } from "./ticket-link";
+import { jsonLd, musicEvent } from "./event-schema";
+import { getUpcomingShows, otherPerformers, venueLink } from "./shows";
 
-// Songkick's start.date is the show's local calendar date (YYYY-MM-DD).
+// Show dates are local calendar dates (YYYY-MM-DD), so "today" is judged in Copenhagen.
 const todayInCopenhagen = () =>
   new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Copenhagen" });
 const formatShowDate = (date: string) =>
@@ -15,33 +15,12 @@ const logoSizes = "(max-width: 533px) 75vw, 400px";
 
 export default async function Home() {
   "use cache";
+  const upcoming = await getUpcomingShows();
   // With Cache Components, fetch's next.revalidate is ignored; cacheLife sets the lifetime.
-  cacheLife("hours");
-
-  const nextShowsList: Songkick.Event[] | undefined = await fetch(
-    `https://api.songkick.com/api/3.0/artists/10189431-vulvatorious/calendar.json?apikey=${process.env.SONGKICK_APIKEY}`,
-  )
-    .then((res) => res.json())
-    .then((res) => res.resultsPage?.results?.event);
-  const nextShowsWithTicketLink = nextShowsList?.[0]?.uri
-    ? await Promise.all(
-        nextShowsList.map((show) =>
-          Promise.all([
-            fetch(
-              `https://api.songkick.com/api/3.0/events/${show.id}.json?apikey=${process.env.SONGKICK_APIKEY}`,
-            )
-              .then((res) => res.json())
-              .then(
-                (res) =>
-                  res.resultsPage?.results?.event as
-                    | Songkick.EventDetails
-                    | undefined,
-              ),
-            getTicketLink(show.uri),
-          ]),
-        ),
-      )
-    : [];
+  // If Songkick failed, retry within minutes instead of hiding the shows for an hour.
+  if (upcoming) cacheLife("hours");
+  else cacheLife("minutes");
+  const shows = upcoming ?? [];
 
   return (
     <div className="w-full h-full flex-1 flex flex-col items-center justify-center">
@@ -76,7 +55,7 @@ export default async function Home() {
             className="absolute inset-0"
           />
         </div>
-        {nextShowsWithTicketLink.length ? (
+        {shows.length ? (
           <div
             className="text-3xl text-center my-[4vh] flex-col flex gap-8"
             style={{
@@ -84,86 +63,73 @@ export default async function Home() {
                 "0 0 2.5vh rgba(0, 0, 0, 1), 0 0 2.5vw rgba(0, 0, 0, 1)",
             }}
           >
-            {nextShowsWithTicketLink.map(([nextShow, ticketLink]) =>
-              nextShow ? (
-                <div key={nextShow.id} className="flex flex-col">
-                  <a target="_blank" href={nextShow.uri} className="text-6xl">
+            {shows.map((show) => {
+              const title =
+                show.seriesName || (show.venue.id ? show.venue.name : null);
+              const others = otherPerformers(show);
+              return (
+                <div key={show.id} className="flex flex-col">
+                  <a target="_blank" href={show.uri} className="text-6xl">
                     <time
-                      title={[nextShow.start.date, nextShow.start.time]
-                        .filter(Boolean)
-                        .join(" ")}
-                      dateTime={
-                        nextShow.start.datetime ?? nextShow.start.date
-                      }
+                      title={[show.date, show.time].filter(Boolean).join(" ")}
+                      dateTime={show.datetime ?? show.date}
                     >
-                      {nextShow.start.date === todayInCopenhagen()
+                      {show.date === todayInCopenhagen()
                         ? "today"
-                        : formatShowDate(nextShow.start.date)}
+                        : formatShowDate(show.date)}
                     </time>
                   </a>
                   <a
                     className="text-3xl leading-none"
                     target="_blank"
-                    href={
-                      nextShow.venue?.website ||
-                      `https://maps.google.com/maps?q=${
-                        (nextShow.venue && nextShow.venue.displayName) ||
-                        nextShow.location.city
-                      }`
-                    }
+                    href={venueLink(show)}
                   >
-                    <span>
-                      {nextShow.series?.displayName ||
-                        (nextShow.venue.id && nextShow.venue.displayName) ||
-                        nextShow.location.city}
-                    </span>
-                    {(nextShow.series?.displayName ||
-                      (nextShow.venue.id && nextShow.venue.displayName)) &&
-                    !String(
-                      nextShow.series?.displayName ||
-                        (nextShow.venue.id && nextShow.venue.displayName),
-                    ).includes(nextShow.venue.city.displayName) ? (
-                      <>, {nextShow.venue.city.displayName}</>
+                    <span>{title || show.city}</span>
+                    {title &&
+                    show.venue.city &&
+                    !title.includes(show.venue.city) ? (
+                      <>, {show.venue.city}</>
                     ) : null}
                   </a>
-                  {nextShow.performance.length > 1 &&
-                  nextShow.performance.some(
-                    (p) => p.displayName !== "Vulvatorious",
-                  ) &&
-                  !nextShow.series?.displayName.includes("Festival") ? (
+                  {others.length > 0 &&
+                  !show.seriesName?.includes("Festival") ? (
                     <div className="text-lg leading-none">
                       with{" "}
                       <span>
-                        {nextShow.performance
-                          .filter((p) => p.displayName !== "Vulvatorious")
-                          .map((p, i, arr) => (
-                            <Fragment key={p.artist.id}>
-                              {i === arr.length - 1 && arr.length > 1 ? (
-                                <> and </>
-                              ) : i ? (
-                                <>, </>
-                              ) : null}
-                              <a target="_blank" href={p.artist.uri}>
-                                {p.displayName.replace(" (DK)", "")}
-                              </a>
-                            </Fragment>
-                          ))}
+                        {others.map((p, i, arr) => (
+                          <Fragment key={p.id}>
+                            {i === arr.length - 1 && arr.length > 1 ? (
+                              <> and </>
+                            ) : i ? (
+                              <>, </>
+                            ) : null}
+                            <a target="_blank" href={p.uri}>
+                              {p.name.replace(" (DK)", "")}
+                            </a>
+                          </Fragment>
+                        ))}
                       </span>
                     </div>
                   ) : null}
-                  {ticketLink ? (
+                  {show.ticketLink ? (
                     <a
                       target="_blank"
                       className="leading-none"
-                      href={ticketLink}
+                      href={show.ticketLink}
                       style={{ fontSize: "1.25em" }}
                     >
                       Get tickets
                     </a>
                   ) : null}
                 </div>
-              ) : null,
-            )}
+              );
+            })}
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{
+                __html: jsonLd(shows.map(musicEvent)),
+              }}
+            />
           </div>
         ) : null}
       </div>

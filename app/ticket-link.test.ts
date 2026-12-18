@@ -4,7 +4,9 @@ import { findTicketLink } from "./ticket-link";
 describe("findTicketLink", () => {
   test("reads the ticket button's data-ticket-path", () => {
     expect(
-      findTicketLink('<a class="buy" data-ticket-path="/tickets/34476440?">Buy</a>'),
+      findTicketLink(
+        '<a class="buy" data-ticket-path="/tickets/34476440?">Buy</a>',
+      ),
     ).toBe("https://www.songkick.com/tickets/34476440?");
   });
 

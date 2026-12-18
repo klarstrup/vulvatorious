@@ -1,0 +1,144 @@
+import { describe, expect, test } from "bun:test";
+import { musicEvent } from "./event-schema";
+import { toShow, venueLink } from "./shows";
+import type { Songkick } from "./songkick";
+
+const event = {
+  id: 1,
+  displayName: "Vulvatorious at Pumpehuset",
+  uri: "https://www.songkick.com/concerts/1",
+  status: "ok",
+  start: { date: "2027-03-04", time: null, datetime: null },
+  location: { city: "Copenhagen, Denmark", lat: 55.6, lng: 12.5 },
+  venue: {
+    id: 99,
+    displayName: "Pumpehuset",
+    uri: null,
+    lat: 55.6,
+    lng: 12.5,
+    metroArea: {
+      id: 1,
+      displayName: "Copenhagen",
+      uri: "",
+      country: { displayName: "Denmark" },
+    },
+  },
+  performance: [
+    {
+      id: 1,
+      displayName: "Vulvatorious",
+      billing: "headline",
+      billingIndex: 1,
+      artist: { id: 10, displayName: "Vulvatorious", uri: "https://sk/a/10" },
+    },
+    {
+      id: 2,
+      displayName: "Other Band (DK)",
+      billing: "support",
+      billingIndex: 2,
+      artist: { id: 20, displayName: "Other Band", uri: "https://sk/a/20" },
+    },
+  ],
+} as unknown as Songkick.Event;
+
+const details = {
+  ...event,
+  start: {
+    date: "2027-03-04",
+    time: "20:00:00",
+    datetime: "2027-03-04T20:00:00+0100",
+  },
+  venue: {
+    ...event.venue,
+    street: "Studiestræde 52",
+    zip: "1554",
+    website: "https://pumpehuset.dk",
+    city: {
+      id: 1,
+      displayName: "Copenhagen",
+      uri: "",
+      country: { displayName: "Denmark" },
+    },
+  },
+} as unknown as Songkick.EventDetails;
+
+describe("toShow", () => {
+  test("uses event details when they loaded", () => {
+    const show = toShow(event, details, "https://tickets.example/1");
+    expect(show.datetime).toBe("2027-03-04T20:00:00+0100");
+    expect(show.venue).toMatchObject({
+      name: "Pumpehuset",
+      website: "https://pumpehuset.dk",
+      street: "Studiestræde 52",
+      city: "Copenhagen",
+      country: "Denmark",
+    });
+    expect(show.ticketLink).toBe("https://tickets.example/1");
+  });
+
+  test("falls back to the calendar entry when details failed", () => {
+    const show = toShow(event, null, null);
+    expect(show.date).toBe("2027-03-04");
+    expect(show.datetime).toBeNull();
+    expect(show.venue.city).toBe("Copenhagen");
+    expect(show.venue.website).toBeUndefined();
+    expect(show.performers).toHaveLength(2);
+  });
+});
+
+describe("venueLink", () => {
+  test("prefers the venue's website", () => {
+    expect(venueLink(toShow(event, details, null))).toBe(
+      "https://pumpehuset.dk",
+    );
+  });
+
+  test("encodes the Maps search", () => {
+    const show = toShow(event, null, null);
+    show.venue.name = "Rock & Roll #1";
+    expect(venueLink(show)).toBe(
+      "https://www.google.com/maps/search/?api=1&query=Rock%20%26%20Roll%20%231%2C%20Copenhagen",
+    );
+  });
+});
+
+describe("musicEvent", () => {
+  test("describes the show for search engines", () => {
+    const data = musicEvent(
+      toShow(event, details, "https://tickets.example/1"),
+    );
+    expect(data).toMatchObject({
+      "@type": "MusicEvent",
+      name: "Vulvatorious at Pumpehuset",
+      startDate: "2027-03-04T20:00:00+01:00",
+      eventStatus: "https://schema.org/EventScheduled",
+      location: {
+        name: "Pumpehuset",
+        address: {
+          streetAddress: "Studiestræde 52",
+          postalCode: "1554",
+          addressLocality: "Copenhagen",
+          addressCountry: "Denmark",
+        },
+      },
+      offers: { "@type": "Offer", url: "https://tickets.example/1" },
+    });
+    expect(data.performer.map((p) => p.name)).toEqual([
+      "Vulvatorious",
+      "Other Band (DK)",
+    ]);
+  });
+
+  test("uses the plain date without a start time and omits offers without tickets", () => {
+    const data = musicEvent(toShow(event, null, null));
+    expect(data.startDate).toBe("2027-03-04");
+    expect(data).not.toHaveProperty("offers");
+  });
+
+  test("marks cancelled shows", () => {
+    const show = { ...toShow(event, null, null), status: "cancelled" };
+    expect(musicEvent(show).eventStatus).toBe(
+      "https://schema.org/EventCancelled",
+    );
+  });
+});

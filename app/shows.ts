@@ -1,0 +1,108 @@
+import { BAND_NAME, SONGKICK_ARTIST_ID } from "./site";
+import { Songkick } from "./songkick";
+import { getTicketLink } from "./ticket-link";
+
+export interface Show {
+  id: number;
+  uri: string;
+  date: string; // the show's local calendar date, YYYY-MM-DD
+  time: string | null;
+  datetime: string | null;
+  status: string;
+  seriesName?: string;
+  city: string;
+  venue: {
+    id: number | null;
+    name: string;
+    website?: string;
+    street?: string;
+    zip?: string;
+    city?: string;
+    country?: string;
+  };
+  performers: { id: number; name: string; uri: string }[];
+  ticketLink: string | null;
+}
+
+/** Calls the Songkick API. Returns null on any failure instead of throwing. */
+async function songkick<T>(path: string): Promise<T | null> {
+  try {
+    const url = new URL(path, "https://api.songkick.com/api/3.0/");
+    url.searchParams.set("apikey", process.env.SONGKICK_APIKEY ?? "");
+    const res = await fetch(url, { signal: AbortSignal.timeout(5000) });
+    if (!res.ok) return null;
+    const { resultsPage } = await res.json();
+    return resultsPage?.status === "ok" ? resultsPage.results : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Combines a calendar entry with its event details; works without details too. */
+export function toShow(
+  event: Songkick.Event,
+  details: Songkick.EventDetails | null | undefined,
+  ticketLink: string | null,
+): Show {
+  const base = details ?? event;
+  const venue = details?.venue;
+  return {
+    id: event.id,
+    uri: base.uri,
+    date: base.start.date,
+    time: base.start.time || null,
+    datetime: base.start.datetime || null,
+    status: base.status,
+    seriesName: base.series?.displayName || undefined,
+    city: base.location.city,
+    venue: {
+      id: event.venue.id,
+      name: event.venue.displayName,
+      website: venue?.website || undefined,
+      street: venue?.street || undefined,
+      zip: venue?.zip || undefined,
+      city: venue?.city?.displayName || event.venue.metroArea?.displayName,
+      country:
+        venue?.city?.country?.displayName ||
+        event.venue.metroArea?.country?.displayName,
+    },
+    performers: base.performance.map((p) => ({
+      id: p.artist.id,
+      name: p.displayName,
+      uri: p.artist.uri,
+    })),
+    ticketLink,
+  };
+}
+
+/** Upcoming shows, or null if Songkick's calendar could not be read. */
+export async function getUpcomingShows(): Promise<Show[] | null> {
+  const calendar = await songkick<{ event?: Songkick.Event[] }>(
+    `artists/${SONGKICK_ARTIST_ID}/calendar.json`,
+  );
+  if (!calendar) return null;
+
+  return Promise.all(
+    (calendar.event ?? []).map(async (event) => {
+      const [details, ticketLink] = await Promise.all([
+        songkick<{ event?: Songkick.EventDetails }>(
+          `events/${event.id}.json`,
+        ).then((results) => results?.event),
+        getTicketLink(event.uri),
+      ]);
+      return toShow(event, details, ticketLink);
+    }),
+  );
+}
+
+/** The venue's own site, or a Google Maps search for it. */
+export const venueLink = (show: Show) =>
+  show.venue.website ||
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+    [show.venue.id ? show.venue.name : null, show.venue.city ?? show.city]
+      .filter(Boolean)
+      .join(", "),
+  )}`;
+
+export const otherPerformers = (show: Show) =>
+  show.performers.filter((p) => p.name !== BAND_NAME);

@@ -6,7 +6,11 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   typedRoutes: true,
   poweredByHeader: false,
-  images: { formats: ["image/avif", "image/webp"] },
+  images: {
+    formats: ["image/avif", "image/webp"],
+    // 100 is for the grainy star-field backdrop, which smears at the default 75.
+    qualities: [75, 100],
+  },
   experimental: {
     inlineCss: true,
     useOffline: true,

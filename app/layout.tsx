@@ -3,14 +3,12 @@ import { Averia_Libre } from "next/font/google";
 import Image from "next/image";
 import BG from "../public/illustration_wo_squid.png";
 import "./globals.css";
+import { siteUrl } from "./site";
 
 const averiaLibre = Averia_Libre({ weight: "400", display: "block" });
 
 export const metadata: Metadata = {
-  // Vercel sets this to the production domain, so a custom domain is picked up automatically.
-  metadataBase: new URL(
-    `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "vulvatorious.vercel.app"}`,
-  ),
+  metadataBase: siteUrl,
   title: "Vulvatorious",
   description: "Vulvatorious",
 };
@@ -31,6 +29,7 @@ export default function RootLayout({
             alt=""
             fill
             sizes="100vw"
+            quality={100}
             placeholder="blur"
             preload
             className="object-cover"
