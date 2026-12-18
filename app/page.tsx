@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Fragment } from "react";
 import vulvaVLogo from "../public/vulvatorious_v_logo.png";
 import { Songkick } from "./songkick";
+import { getTicketLink } from "./ticket-link";
 
 // Songkick's start.date is the show's local calendar date (YYYY-MM-DD).
 const todayInCopenhagen = () =>
@@ -36,14 +37,7 @@ export default async function Home() {
                     | Songkick.EventDetails
                     | undefined,
               ),
-            fetch(show.uri)
-              .then((r) => r.text())
-              .then((html) => {
-                const path = html.match(/(\/tickets\/[0-9]+\?)/)?.[1];
-                return path
-                  ? new URL(path, "https://www.songkick.com").href
-                  : null;
-              }),
+            getTicketLink(show.uri),
           ]),
         ),
       )
