@@ -1,35 +1,36 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
   <head>
     <title>Vulvatorious - Tech &amp; Hospitality</title>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link
       rel="preload"
-      href="/fonts/radiance.ttf"
+      href="/fonts/radiance.woff2"
       as="font"
-      type="font/ttf"
+      type="font/woff2"
       crossorigin
     />
     <link
       rel="preload"
-      href="/fonts/radiance-bold.ttf"
+      href="/fonts/radiance-bold.woff2"
       as="font"
-      type="font/ttf"
+      type="font/woff2"
       crossorigin
     />
     <link
       rel="preload"
-      href="/fonts/radiance-semibold.ttf"
+      href="/fonts/radiance-semibold.woff2"
       as="font"
-      type="font/ttf"
+      type="font/woff2"
       crossorigin
     />
 
     <!-- Site icon -->
     <link
       rel="icon"
-      href="/icon.png?icon.0zg1ub7h1.yo0.png"
-      sizes="2219x2219"
+      href="/icon.png"
+      sizes="512x512"
       type="image/png"
     />
   </head>
@@ -37,16 +38,16 @@
     <style>
       @font-face {
         font-family: Radiance;
-        src: url(/fonts/radiance.ttf);
+        src: url(/fonts/radiance.woff2) format("woff2");
       }
       @font-face {
         font-family: Radiance;
-        src: url(/fonts/radiance-bold.ttf);
+        src: url(/fonts/radiance-bold.woff2) format("woff2");
         font-weight: bold;
       }
       @font-face {
         font-family: Radiance;
-        src: url(/fonts/radiance-semibold.ttf);
+        src: url(/fonts/radiance-semibold.woff2) format("woff2");
         font-weight: 600;
       }
 
@@ -66,12 +67,18 @@
         border-style: solid;
         border-width: 1px 0 1px 0;
       }
+      /* Kept from quirks mode, where tables did not inherit text-align. */
+      th {
+        text-align: center;
+      }
       td:first-child,
       th:first-child {
         text-align: center;
         font-size: 12px;
       }
       h1 {
+        /* Quirks mode dropped this margin; keep the page from shifting down. */
+        margin-top: 0;
         margin-bottom: 0;
         font-size: 32px;
       }
