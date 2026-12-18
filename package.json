@@ -9,7 +9,8 @@
     "lint": "eslint",
     "ci": "bun run build && bunx npm-run-all --parallel ts lint test",
     "ts": "bun check",
-    "test": "bun test"
+    "test": "bun test",
+    "specks": "bun scripts/extract-specks.ts"
   },
   "dependencies": {
     "next": "16.5.3",
@@ -24,6 +25,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.5.3",
+    "sharp": "0.35.6",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

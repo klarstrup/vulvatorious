@@ -3,6 +3,7 @@ import { Averia_Libre } from "next/font/google";
 import Image from "next/image";
 import BG from "../public/illustration_wo_squid.png";
 import "./globals.css";
+import { MarineSnow } from "./marine-snow";
 import { siteUrl } from "./site";
 
 const averiaLibre = Averia_Libre({ weight: "400", display: "block" });
@@ -34,6 +35,7 @@ export default function RootLayout({
             preload
             className="object-cover"
           />
+          <MarineSnow backdropWidth={BG.width} backdropHeight={BG.height} />
         </div>
         {children}
       </body>
