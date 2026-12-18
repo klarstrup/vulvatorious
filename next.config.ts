@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   typedRoutes: true,
   poweredByHeader: false,
+  images: { formats: ["image/avif", "image/webp"] },
   experimental: {
     inlineCss: true,
     useOffline: true,

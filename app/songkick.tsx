@@ -18,7 +18,7 @@ export namespace Songkick {
   }
 
   export interface End {
-    date: Date;
+    date: string;
     time: null | string;
     datetime: null | string;
   }
@@ -132,7 +132,7 @@ export namespace Songkick {
 
   export interface Start {
     time: string;
-    date: Date;
+    date: string;
     datetime: string;
   }
 

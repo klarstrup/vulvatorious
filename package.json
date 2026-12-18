@@ -11,7 +11,6 @@
     "ts": "bun check"
   },
   "dependencies": {
-    "date-fns": "^4.4.0",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"

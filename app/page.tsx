@@ -1,15 +1,24 @@
-import { isToday, setHours } from "date-fns";
-import { Fragment } from "next/dist/server/app-render/entry-base";
+import { cacheLife } from "next/cache";
 import Image from "next/image";
+import { Fragment } from "react";
 import vulvaVLogo from "../public/vulvatorious_v_logo.png";
 import { Songkick } from "./songkick";
 
+// Songkick's start.date is the show's local calendar date (YYYY-MM-DD).
+const todayInCopenhagen = () =>
+  new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Copenhagen" });
+const formatShowDate = (date: string) =>
+  new Date(date).toLocaleDateString("da", { timeZone: "UTC" });
+
+const logoSizes = "(max-width: 533px) 75vw, 400px";
+
 export default async function Home() {
   "use cache";
+  // With Cache Components, fetch's next.revalidate is ignored; cacheLife sets the lifetime.
+  cacheLife("hours");
 
   const nextShowsList: Songkick.Event[] | undefined = await fetch(
     `https://api.songkick.com/api/3.0/artists/10189431-vulvatorious/calendar.json?apikey=${process.env.SONGKICK_APIKEY}`,
-    { next: { revalidate: 12000 } },
   )
     .then((res) => res.json())
     .then((res) => res.resultsPage?.results?.event);
@@ -19,7 +28,6 @@ export default async function Home() {
           Promise.all([
             fetch(
               `https://api.songkick.com/api/3.0/events/${show.id}.json?apikey=${process.env.SONGKICK_APIKEY}`,
-              { next: { revalidate: 12000 } },
             )
               .then((res) => res.json())
               .then(
@@ -28,7 +36,7 @@ export default async function Home() {
                     | Songkick.EventDetails
                     | undefined,
               ),
-            fetch(show.uri, { next: { revalidate: 12000 } })
+            fetch(show.uri)
               .then((r) => r.text())
               .then((html) => {
                 const path = html.match(/(\/tickets\/[0-9]+\?)/)?.[1];
@@ -49,33 +57,34 @@ export default async function Home() {
           style={{ aspectRatio: `${vulvaVLogo.width} / ${vulvaVLogo.height}` }}
         >
           <Image
-            src={vulvaVLogo.src}
+            src={vulvaVLogo}
             alt=""
-            width={vulvaVLogo.width}
-            height={vulvaVLogo.height}
+            sizes={logoSizes}
+            preload
+            fetchPriority="high"
             style={{ filter: "blur(60px)", width: "100%", height: "auto" }}
             className="absolute inset-0"
           />
           <Image
-            src={vulvaVLogo.src}
+            src={vulvaVLogo}
             alt=""
-            width={vulvaVLogo.width}
-            height={vulvaVLogo.height}
+            sizes={logoSizes}
+            loading="eager"
             style={{ filter: "blur(30px)", width: "100%", height: "auto" }}
             className="absolute inset-0"
           />
           <Image
-            src={vulvaVLogo.src}
-            alt=""
-            width={vulvaVLogo.width}
-            height={vulvaVLogo.height}
+            src={vulvaVLogo}
+            alt="Vulvatorious"
+            sizes={logoSizes}
+            loading="eager"
             style={{ filter: "invert(1)", width: "100%", height: "auto" }}
             className="absolute inset-0"
           />
         </div>
         {nextShowsWithTicketLink.length ? (
-          <center
-            className="text-3xl my-[4vh] flex-col flex gap-8"
+          <div
+            className="text-3xl text-center my-[4vh] flex-col flex gap-8"
             style={{
               textShadow:
                 "0 0 2.5vh rgba(0, 0, 0, 1), 0 0 2.5vw rgba(0, 0, 0, 1)",
@@ -86,18 +95,16 @@ export default async function Home() {
                 <div key={nextShow.id} className="flex flex-col">
                   <a target="_blank" href={nextShow.uri} className="text-6xl">
                     <time
-                      title={`${nextShow.start.date}  ${nextShow.start.time}`}
-                      dateTime={nextShow.start.datetime}
+                      title={[nextShow.start.date, nextShow.start.time]
+                        .filter(Boolean)
+                        .join(" ")}
+                      dateTime={
+                        nextShow.start.datetime ?? nextShow.start.date
+                      }
                     >
-                      {isToday(new Date(nextShow.start.datetime)) ? (
-                        <>today</>
-                      ) : (
-                        new Date(
-                          nextShow.start.datetime ||
-                            setHours(new Date(nextShow.start.date), 16) ||
-                            "",
-                        ).toLocaleDateString("da")
-                      )}
+                      {nextShow.start.date === todayInCopenhagen()
+                        ? "today"
+                        : formatShowDate(nextShow.start.date)}
                     </time>
                   </a>
                   <a
@@ -163,7 +170,7 @@ export default async function Home() {
                 </div>
               ) : null,
             )}
-          </center>
+          </div>
         ) : null}
       </div>
     </div>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Averia_Libre } from "next/font/google";
+import Image from "next/image";
 import BG from "../public/illustration_wo_squid.png";
 import "./globals.css";
 
@@ -18,15 +19,19 @@ export default function RootLayout({
   return (
     <html lang="en" className={`h-full antialiased`}>
       <body
-        className="min-h-full flex flex-col text-white bg-black p-10"
-        style={{
-          backgroundImage: `url(${BG.src}), url(${BG.blurDataURL})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          backgroundAttachment: "fixed",
-          fontFamily: averiaLibre.style.fontFamily,
-        }}
+        className={`min-h-full flex flex-col text-white bg-black p-10 ${averiaLibre.className}`}
       >
+        <div className="fixed inset-0 -z-10">
+          <Image
+            src={BG}
+            alt=""
+            fill
+            sizes="100vw"
+            placeholder="blur"
+            preload
+            className="object-cover"
+          />
+        </div>
         {children}
       </body>
     </html>
