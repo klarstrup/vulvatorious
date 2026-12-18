@@ -35,16 +35,39 @@ export default async function Home() {
             sizes={logoSizes}
             preload
             fetchPriority="high"
-            style={{ filter: "blur(60px)", width: "100%", height: "auto" }}
-            className="absolute inset-0"
+            style={{
+              filter: "blur(60px)",
+              width: "100%",
+              height: "auto",
+              ["--shadow-reach" as string]: 1,
+            }}
+            className="follows-water-light logo-shadow absolute inset-0"
           />
           <Image
             src={vulvaVLogo}
             alt=""
             sizes={logoSizes}
             loading="eager"
-            style={{ filter: "blur(30px)", width: "100%", height: "auto" }}
-            className="absolute inset-0"
+            style={{
+              filter: "blur(30px)",
+              width: "100%",
+              height: "auto",
+              ["--shadow-reach" as string]: 0.5,
+            }}
+            className="follows-water-light logo-shadow absolute inset-0"
+          />
+          <Image
+            src={vulvaVLogo}
+            alt=""
+            sizes={logoSizes}
+            loading="eager"
+            style={{
+              filter: "blur(10px)",
+              width: "100%",
+              height: "auto",
+              ["--shadow-reach" as string]: 0.8,
+            }}
+            className="follows-water-light logo-shadow logo-shadow-sharp absolute inset-0"
           />
           <Image
             src={vulvaVLogo}

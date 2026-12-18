@@ -3,3 +3,69 @@
 body {
   text-transform: uppercase;
 }
+
+/*
+ * Water light: the artwork's steel-blue glow, flickering and drifting like light through a
+ * moving surface. water-light.tsx drives opacity and transform from noise; both stay on the
+ * compositor.
+ */
+.water-light {
+  position: absolute;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0.5;
+  will-change: opacity, transform;
+}
+/*
+ * Each glow is a box that fades to nothing at its own edges, so it can slide anywhere along
+ * the edge it lights without a seam showing. Sizes and stops are in % of the backdrop.
+ */
+.water-light-side {
+  /* centred at 2% 26%, reaching 45% across and 67.5% down */
+  left: -43%;
+  top: -41.5%;
+  width: 90%;
+  height: 135%;
+  background: radial-gradient(
+    closest-side,
+    rgb(45 115 170 / 0.3),
+    rgb(45 115 170 / 0.09) 60%,
+    transparent
+  );
+}
+.water-light-top {
+  /* centred at 32% 0%, reaching 54.6% across and 33.6% down */
+  left: -22.6%;
+  top: -33.6%;
+  width: 109.2%;
+  height: 67.2%;
+  background: radial-gradient(
+    closest-side,
+    rgb(45 115 170 / 0.36),
+    transparent
+  );
+}
+
+/*
+ * The logo's blurred dark copies are its shadow. The water light comes from the upper left,
+ * so as it surges the shadow darkens, spreads and is thrown further down-right; as it fades
+ * the shadow thins and creeps back up-left. As the light patches roam along their edges, the
+ * shadow leans the other way. --water-light* come from water-light.tsx; without them
+ * (reduced motion) the shadow sits exactly where it always did.
+ */
+.logo-shadow {
+  --surge: calc(var(--water-light, 0.4) - 0.4);
+  --reach: var(--shadow-reach, 1);
+  opacity: calc(0.15 + var(--water-light, 1) * 0.85);
+  translate: calc(
+      (var(--surge) * 80px - var(--water-light-x, 0) * 22px) * var(--reach)
+    )
+    calc((var(--surge) * 95px - var(--water-light-y, 0) * 30px) * var(--reach));
+  scale: calc(1 + var(--surge) * 0.18 * var(--reach));
+  will-change: opacity, translate, scale;
+}
+/* A crisp shadow that only appears when the light surges, as a strong beam casts a hard
+   edge where dim, scattered light only casts a haze. Hidden without the light. */
+.logo-shadow-sharp {
+  opacity: calc((var(--water-light, 0) - 0.45) * 1.6);
+}

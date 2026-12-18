@@ -23,6 +23,7 @@ interface Flake {
   phase: number; // sideways sway
   swayAmp: number;
   swayFreq: number;
+  flare: number; // when its bioluminescent flare started (ms), or 0
 }
 
 // One flake per this many square CSS pixels...
@@ -43,6 +44,30 @@ const COUNT_FALLOFF = 0.5;
 // Canvas resolution relative to the artwork's. Above 1, specks glide smoothly instead of
 // twinkling as they cross artwork pixels; the sprites are still upscaled like the photo.
 const SUPERSAMPLE = 2;
+// Bioluminescence: now and then a drifting speck glows cold blue and fades.
+const FLARE_GAP_MS = [2500, 6500]; // time between flares, min and max
+const FLARE_MS = 2600;
+const FLARE_SIZE = 16; // glow diameter in artwork px, before the flake's zoom
+const FLARE_RGB = "110, 200, 255";
+
+/** A soft round glow in the flare colour, drawn once and stamped for every flare. */
+const createGlow = () => {
+  const glow = document.createElement("canvas");
+  glow.width = glow.height = 64;
+  const ctx = glow.getContext("2d")!;
+  const gradient = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+  gradient.addColorStop(0, `rgba(${FLARE_RGB}, 1)`);
+  gradient.addColorStop(0.15, `rgba(${FLARE_RGB}, 0.45)`);
+  gradient.addColorStop(0.5, `rgba(${FLARE_RGB}, 0.1)`);
+  gradient.addColorStop(1, `rgba(${FLARE_RGB}, 0)`);
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, 64, 64);
+  return glow;
+};
+
+// Quick swell, long fade.
+const flareEnvelope = (t: number) =>
+  t < 0.12 ? t / 0.12 : (1 - (t - 0.12) / 0.88) ** 2;
 
 const pickSprite = () => {
   const r = Math.random();
@@ -65,6 +90,7 @@ const spawn = (width: number, height: number, anywhere: boolean): Flake => {
     phase: Math.random() * Math.PI * 2,
     swayAmp: 3 + Math.random() * 10,
     swayFreq: 0.2 + Math.random() * 0.5,
+    flare: 0,
   };
 };
 
@@ -106,8 +132,10 @@ export function MarineSnow({
       sheetCtx.putImageData(pixels, 0, 0);
       start();
     };
+    const glow = createGlow();
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let flakes: Flake[] = [];
+    let nextFlare = 0;
     let width = 0;
     let height = 0;
     let scale = 1; // canvas px per CSS px
@@ -154,6 +182,20 @@ export function MarineSnow({
       // the canvas's mix-blend-screen adds the result onto the photo, so black adds nothing.
       ctx.globalCompositeOperation = "lighter";
       ctx.imageSmoothingQuality = "high";
+      const intensity = damp ** BRIGHTNESS_FALLOFF;
+
+      if (!nextFlare) nextFlare = now + 1500;
+      if (now >= nextFlare) {
+        const candidates = flakes.filter(
+          (f) => !f.flare && f.y > 0 && f.y < height,
+        );
+        const chosen =
+          candidates[Math.floor(Math.random() * candidates.length)];
+        if (chosen) chosen.flare = now;
+        const [min, max] = FLARE_GAP_MS;
+        nextFlare = now + min + Math.random() * (max - min);
+      }
+
       for (const flake of flakes) {
         flake.y += flake.speed * dt;
         flake.phase += flake.swayFreq * dt;
@@ -175,8 +217,37 @@ export function MarineSnow({
           (flake.x + Math.sin(flake.phase) * flake.swayAmp) * scale,
           flake.y * scale,
         );
-        ctx.globalAlpha = flake.alpha * damp ** BRIGHTNESS_FALLOFF;
+        ctx.globalAlpha = flake.alpha * intensity;
         ctx.drawImage(sheet!, sx, sy, w, h, -w / 2, -h / 2, w, h);
+
+        if (flake.flare) {
+          const t = (now - flake.flare) / FLARE_MS;
+          if (t >= 1) {
+            flake.flare = 0;
+            continue;
+          }
+          const glowAlpha = flareEnvelope(t) * intensity;
+          // The speck itself brightens...
+          ctx.globalAlpha = glowAlpha;
+          ctx.drawImage(sheet!, sx, sy, w, h, -w / 2, -h / 2, w, h);
+          // ...inside a soft blue halo, unrotated so it stays round.
+          ctx.setTransform(
+            k,
+            0,
+            0,
+            k,
+            (flake.x + Math.sin(flake.phase) * flake.swayAmp) * scale,
+            flake.y * scale,
+          );
+          ctx.globalAlpha = glowAlpha * 0.9;
+          ctx.drawImage(
+            glow,
+            -FLARE_SIZE / 2,
+            -FLARE_SIZE / 2,
+            FLARE_SIZE,
+            FLARE_SIZE,
+          );
+        }
       }
       frame = requestAnimationFrame(draw);
     };
@@ -184,6 +255,7 @@ export function MarineSnow({
     const start = () => {
       cancelAnimationFrame(frame);
       last = 0;
+      nextFlare = 0;
       if (reducedMotion.matches || !sheet) {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         return;

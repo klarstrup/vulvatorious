@@ -4,6 +4,7 @@ import Image from "next/image";
 import BG from "../public/illustration_wo_squid.png";
 import "./globals.css";
 import { MarineSnow } from "./marine-snow";
+import { WaterLight } from "./water-light";
 import { siteUrl } from "./site";
 
 const averiaLibre = Averia_Libre({ weight: "400", display: "block" });
@@ -35,6 +36,7 @@ export default function RootLayout({
             preload
             className="object-cover"
           />
+          <WaterLight />
           <MarineSnow backdropWidth={BG.width} backdropHeight={BG.height} />
         </div>
         {children}
