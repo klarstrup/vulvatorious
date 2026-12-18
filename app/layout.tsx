@@ -7,6 +7,10 @@ import "./globals.css";
 const averiaLibre = Averia_Libre({ weight: "400", display: "block" });
 
 export const metadata: Metadata = {
+  // Vercel sets this to the production domain, so a custom domain is picked up automatically.
+  metadataBase: new URL(
+    `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "vulvatorious.vercel.app"}`,
+  ),
   title: "Vulvatorious",
   description: "Vulvatorious",
 };
