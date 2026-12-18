@@ -21,6 +21,14 @@ jobs:
 
       - run: bun install --frozen-lockfile
 
+      # Turbopack's build cache (on by default) only helps if .next/cache survives between runs.
+      - uses: actions/cache@v6
+        with:
+          path: .next/cache
+          key: next-${{ runner.os }}-${{ hashFiles('bun.lock') }}-${{ hashFiles('app/**', 'public/**', 'next.config.ts') }}
+          restore-keys: |
+            next-${{ runner.os }}-${{ hashFiles('bun.lock') }}-
+
       # Builds, then type-checks and lints in parallel (see "ci" in package.json).
       # next build skips type checking because of typescript.ignoreBuildErrors.
       - run: bun run ci
