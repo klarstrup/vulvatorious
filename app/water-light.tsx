@@ -84,9 +84,9 @@ const rests = () => {
   };
 };
 
-// How far each glow roams along its edge, in % of its own box: the side glow (135% of the
-// backdrop tall) by up to ~30% of the height, the top glow (109%) by up to ~28% of the width.
-const TRAVEL = [22, 26];
+// How far each glow roams along its edge, in % of its own box: the side glow (189% of the
+// backdrop tall) by up to ~30% of the height, the top glow (153%) by up to ~28% of the width.
+const TRAVEL = [16, 18.5];
 
 /**
  * The artwork's blue glow, flickering and drifting like light through a moving surface.

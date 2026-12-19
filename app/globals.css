@@ -21,27 +21,27 @@ body {
  * the edge it lights without a seam showing. Sizes and stops are in % of the backdrop.
  */
 .water-light-side {
-  /* centred at 2% 26%, reaching 45% across and 67.5% down */
-  left: -43%;
-  top: -41.5%;
-  width: 90%;
-  height: 135%;
+  /* centred at 2% 26%, reaching 63% across and 94.5% down */
+  left: -61%;
+  top: -68.5%;
+  width: 126%;
+  height: 189%;
   background: radial-gradient(
     closest-side,
-    rgb(45 115 170 / 0.3),
-    rgb(45 115 170 / 0.09) 60%,
+    rgb(45 115 170 / 0.15),
+    rgb(45 115 170 / 0.045) 60%,
     transparent
   );
 }
 .water-light-top {
-  /* centred at 32% 0%, reaching 54.6% across and 33.6% down */
-  left: -22.6%;
-  top: -33.6%;
-  width: 109.2%;
-  height: 67.2%;
+  /* centred at 32% 0%, reaching 76.5% across and 47% down */
+  left: -44.5%;
+  top: -47%;
+  width: 153%;
+  height: 94%;
   background: radial-gradient(
     closest-side,
-    rgb(45 115 170 / 0.36),
+    rgb(45 115 170 / 0.18),
     transparent
   );
 }
