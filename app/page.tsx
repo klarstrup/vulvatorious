@@ -6,6 +6,7 @@ import { jsonLd, musicEvent } from "./event-schema";
 import {
   getUpcomingShows,
   otherPerformers,
+  showDates,
   statusLabel,
   venueLink,
 } from "./shows";
@@ -24,8 +25,6 @@ const secondsUntilCopenhagenMidnight = () => {
     .map(Number);
   return 86400 - ((h % 24) * 3600 + m * 60 + s);
 };
-const formatShowDate = (date: string) =>
-  new Date(date).toLocaleDateString("da", { timeZone: "UTC" });
 
 const logoSizes = "(max-width: 533px) 75vw, 400px";
 // The logo's shadow: blurred dark copies under it that follow the water light (globals.css).
@@ -90,7 +89,7 @@ export default async function Home() {
         </div>
         {shows.length ? (
           <div
-            className="text-3xl text-center my-[4vh] flex-col flex gap-8 [overflow-wrap:anywhere]"
+            className="text-3xl text-center my-[4vh] flex-col flex gap-8 wrap-anywhere"
             style={{
               textShadow:
                 "0 0 2.5vh rgba(0, 0, 0, 1), 0 0 2.5vw rgba(0, 0, 0, 1)",
@@ -109,12 +108,24 @@ export default async function Home() {
                     className={off ? "text-6xl line-through" : "text-6xl"}
                   >
                     <time
-                      title={[show.date, show.time].filter(Boolean).join(" ")}
+                      title={[
+                        show.date,
+                        show.time,
+                        show.endDate && `– ${show.endDate}`,
+                      ]
+                        .filter(Boolean)
+                        .join(" ")}
                       dateTime={show.datetime ?? show.date}
                     >
-                      {show.date === todayInCopenhagen()
+                      {/* A multi-day event shows its span: which day the band plays isn't known. */}
+                      {!show.endDate && show.date === todayInCopenhagen()
                         ? "today"
-                        : formatShowDate(show.date)}
+                        : showDates(show).map((part, i) => (
+                            <Fragment key={i}>
+                              {i ? <wbr /> : null}
+                              {part}
+                            </Fragment>
+                          ))}
                     </time>
                   </a>
                   {off ? (

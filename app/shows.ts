@@ -6,6 +6,7 @@ export interface Show {
   id: number;
   uri: string;
   date: string; // the show's local calendar date, YYYY-MM-DD
+  endDate: string | null; // last day of a multi-day event (festivals), YYYY-MM-DD
   time: string | null;
   datetime: string | null;
   status: string;
@@ -64,10 +65,12 @@ export function toShow(
 ): Show {
   const base = details ?? event;
   const venue = details?.venue;
+  const endDate = (details?.end ?? event.end)?.date;
   return {
     id: event.id,
     uri: base.uri,
     date: base.start.date,
+    endDate: endDate && endDate !== base.start.date ? endDate : null,
     time: base.start.time || null,
     datetime: base.start.datetime || null,
     status: base.status,
@@ -127,6 +130,20 @@ export const statusLabel = (show: Show): "cancelled" | "postponed" | null =>
   show.status === "cancelled" || show.status === "postponed"
     ? show.status
     : null;
+
+/**
+ * The show's date the Danish way (4.3.2027), or its span for a multi-day event, shortened
+ * where months or years repeat (4.–6.3.2027, 30.3.–2.4.2027, 30.12.2027–2.1.2028). Returned
+ * as the part up to the dash and the part after it, so the span can wrap between them.
+ */
+export function showDates(show: Show): [string] | [string, string] {
+  const [y1, m1, d1] = show.date.split("-").map(Number);
+  if (!show.endDate) return [`${d1}.${m1}.${y1}`];
+  const [y2, m2, d2] = show.endDate.split("-").map(Number);
+  const from =
+    y1 !== y2 ? `${d1}.${m1}.${y1}` : m1 !== m2 ? `${d1}.${m1}.` : `${d1}.`;
+  return [`${from}–`, `${d2}.${m2}.${y2}`];
+}
 
 export const otherPerformers = (show: Show) =>
   show.performers.filter((p) => p.name !== BAND_NAME);

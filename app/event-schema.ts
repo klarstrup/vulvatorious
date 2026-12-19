@@ -21,6 +21,7 @@ export function musicEvent(show: Show) {
     name: `${BAND_NAME} at ${show.seriesName || place || show.city}`,
     url: show.uri,
     startDate: show.datetime ? isoDateTime(show.datetime) : show.date,
+    ...(show.endDate && { endDate: show.endDate }),
     eventStatus: eventStatus(show.status),
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     // The social preview card, app/opengraph-image.jpg (served from the site root).

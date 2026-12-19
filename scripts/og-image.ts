@@ -11,7 +11,7 @@ const HEIGHT = 630;
 const OUT = "app/opengraph-image.jpg";
 
 // Square artwork scaled to the card's width, anchored to the bottom so the squid stays in frame.
-const artwork = await sharp("public/illustration.png")
+const artwork = await sharp("art/illustration.png")
   .resize(WIDTH, WIDTH)
   .extract({ left: 0, top: WIDTH - HEIGHT, width: WIDTH, height: HEIGHT })
   .toBuffer();

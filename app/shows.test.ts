@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { existsSync } from "node:fs";
 import { musicEvent } from "./event-schema";
-import { statusLabel, toShow, venueLink } from "./shows";
+import { showDates, statusLabel, toShow, venueLink } from "./shows";
 import type { Songkick } from "./songkick";
 
 const event = {
@@ -159,5 +159,51 @@ describe("statusLabel", () => {
   test("names cancelled and postponed shows", () => {
     expect(statusLabel(show("cancelled"))).toBe("cancelled");
     expect(statusLabel(show("postponed"))).toBe("postponed");
+  });
+});
+
+describe("showDates", () => {
+  const on = (date: string, endDate: string | null = null) => ({
+    ...toShow(event, null, null),
+    date,
+    endDate,
+  });
+  test("writes a single day the Danish way", () => {
+    expect(showDates(on("2027-03-04"))).toEqual(["4.3.2027"]);
+  });
+  test("shortens a span within a month", () => {
+    expect(showDates(on("2027-03-04", "2027-03-06"))).toEqual([
+      "4.–",
+      "6.3.2027",
+    ]);
+  });
+  test("keeps the month across months, and the year across years", () => {
+    expect(showDates(on("2027-03-30", "2027-04-02"))).toEqual([
+      "30.3.–",
+      "2.4.2027",
+    ]);
+    expect(showDates(on("2027-12-30", "2028-01-02"))).toEqual([
+      "30.12.2027–",
+      "2.1.2028",
+    ]);
+  });
+});
+
+describe("toShow end date", () => {
+  test("keeps a festival's last day", () => {
+    const festival = {
+      ...event,
+      end: { date: "2027-03-06", time: null, datetime: null },
+    };
+    expect(toShow(festival, null, null).endDate).toBe("2027-03-06");
+    expect(musicEvent(toShow(festival, null, null)).endDate).toBe("2027-03-06");
+  });
+  test("has none for a one-day show, even if Songkick repeats the start", () => {
+    const oneDay = {
+      ...event,
+      end: { date: "2027-03-04", time: null, datetime: null },
+    };
+    expect(toShow(oneDay, null, null).endDate).toBeNull();
+    expect(musicEvent(toShow(event, null, null))).not.toHaveProperty("endDate");
   });
 });

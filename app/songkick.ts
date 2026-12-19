@@ -98,6 +98,7 @@ export namespace Songkick {
     performance: Performance[];
     venue: VenueDetails;
     status: string;
+    end?: Start;
     series?: Series;
   }
 
