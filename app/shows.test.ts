@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { existsSync } from "node:fs";
 import { musicEvent } from "./event-schema";
 import { statusLabel, toShow, venueLink } from "./shows";
 import type { Songkick } from "./songkick";
@@ -133,6 +134,12 @@ describe("musicEvent", () => {
     const data = musicEvent(toShow(event, null, null));
     expect(data.startDate).toBe("2027-03-04");
     expect(data).not.toHaveProperty("offers");
+  });
+
+  test("points its image at a file the site actually serves", () => {
+    const { pathname } = new URL(musicEvent(toShow(event, null, null)).image);
+    // Root-level files in app/ (like opengraph-image.jpg) are served at /<name>.
+    expect(existsSync(`app${pathname}`)).toBe(true);
   });
 
   test("marks cancelled shows", () => {

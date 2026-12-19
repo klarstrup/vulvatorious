@@ -23,7 +23,8 @@ export function musicEvent(show: Show) {
     startDate: show.datetime ? isoDateTime(show.datetime) : show.date,
     eventStatus: eventStatus(show.status),
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-    image: new URL("/opengraph-image", siteUrl).href,
+    // The social preview card, app/opengraph-image.jpg (served from the site root).
+    image: new URL("/opengraph-image.jpg", siteUrl).href,
     location: {
       "@type": "Place",
       name: place || show.city,
