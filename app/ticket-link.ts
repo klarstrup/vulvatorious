@@ -35,10 +35,14 @@ export function findTicketLink(html: string): string | null {
 export async function getTicketLink(eventUri: string): Promise<string | null> {
   try {
     const res = await fetch(eventUri, { signal: AbortSignal.timeout(5000) });
-    if (!res.ok) return null;
+    if (!res.ok) {
+      console.warn(`Ticket link for ${eventUri}: HTTP ${res.status}`);
+      return null;
+    }
     return findTicketLink(await res.text());
-  } catch {
+  } catch (error) {
     // A missing ticket link must never take the whole page down.
+    console.warn(`Ticket link for ${eventUri}: ${(error as Error).message}`);
     return null;
   }
 }

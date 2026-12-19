@@ -12,6 +12,9 @@ const averiaLibre = Averia_Libre({ weight: "400", display: "block" });
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
+  // The production domain is the canonical copy; the site is also reachable at its
+  // vercel.app address, which search engines would otherwise treat as a duplicate.
+  alternates: { canonical: "/" },
   title: "Vulvatorious",
   description: "Vulvatorious",
 };

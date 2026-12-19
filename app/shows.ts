@@ -24,16 +24,34 @@ export interface Show {
   ticketLink: string | null;
 }
 
-/** Calls the Songkick API. Returns null on any failure instead of throwing. */
+/**
+ * Calls the Songkick API. Returns null on any failure instead of throwing, and logs why (the
+ * path only: the URL carries the API key), since a failure here quietly empties the page.
+ */
 async function songkick<T>(path: string): Promise<T | null> {
+  const apiKey = process.env.SONGKICK_APIKEY;
+  if (!apiKey) {
+    console.error(`Songkick ${path}: SONGKICK_APIKEY is not set`);
+    return null;
+  }
   try {
     const url = new URL(path, "https://api.songkick.com/api/3.0/");
-    url.searchParams.set("apikey", process.env.SONGKICK_APIKEY ?? "");
+    url.searchParams.set("apikey", apiKey);
     const res = await fetch(url, { signal: AbortSignal.timeout(5000) });
-    if (!res.ok) return null;
+    if (!res.ok) {
+      console.error(`Songkick ${path}: HTTP ${res.status}`);
+      return null;
+    }
     const { resultsPage } = await res.json();
-    return resultsPage?.status === "ok" ? resultsPage.results : null;
-  } catch {
+    if (resultsPage?.status !== "ok") {
+      console.error(
+        `Songkick ${path}: ${resultsPage?.error?.message ?? `status ${resultsPage?.status}`}`,
+      );
+      return null;
+    }
+    return resultsPage.results;
+  } catch (error) {
+    console.error(`Songkick ${path}: ${(error as Error).message}`);
     return null;
   }
 }
