@@ -46,7 +46,13 @@
         padding: 16px;
         letter-spacing: -0.03125em;
       }
-      /* On paper the page margins do this job; the padding pushed the logo onto a second A4 page. */
+      /* The rider must print on one A4 sheet (tests/rider-print.test.ts checks it). The page
+         settings ask for A4 with fixed margins, so browsers' own defaults can't push the logo
+         onto a second page; on paper the margins replace the body's padding. */
+      @page {
+        size: A4;
+        margin: 10mm;
+      }
       @media print {
         body {
           padding: 0;

@@ -31,6 +31,7 @@ jobs:
 
       # Builds, then type-checks and lints in parallel (see "ci" in package.json).
       # next build skips type checking because of typescript.ignoreBuildErrors.
+      # tests/rider-print.test.ts prints the rider with the runner's preinstalled Google Chrome.
       - run: bun run ci
         env:
           # Optional: the build pre-renders / with Songkick data. Without the key it still passes.
