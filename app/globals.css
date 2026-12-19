@@ -1,5 +1,16 @@
 @import "tailwindcss";
 
+/*
+ * Past 1440px wide, the whole page grows with the screen, keeping the composition it has at
+ * 1440 instead of leaving a small logo adrift on a large monitor. Everything is sized in rem,
+ * so this one rule scales it all. It stops growing before the logo column (about 43rem tall,
+ * with the page padding) outgrows the window's height, and 100% keeps the reader's own font
+ * size as the floor.
+ */
+html {
+  font-size: clamp(100%, min(100vw / 90, 100vh / 45), 175%);
+}
+
 body {
   text-transform: uppercase;
 }

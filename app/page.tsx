@@ -12,7 +12,10 @@ import {
   venueLink,
 } from "./shows";
 
-const logoSizes = "(max-width: 533px) 75vw, 400px";
+// 75vw on phones, then 25rem: 400px, growing with the root font size past 1440px (globals.css)
+// until it stops at 700px.
+const logoSizes =
+  "(max-width: 533px) 75vw, (max-width: 1440px) 400px, (max-width: 2520px) 27.8vw, 700px";
 // The logo's shadow: blurred dark copies under it that follow the water light (globals.css).
 // reach scales how far each one is thrown; the sharp one only shows when the light surges.
 const LOGO_SHADOWS = [
