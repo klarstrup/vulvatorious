@@ -68,6 +68,8 @@ export namespace Songkick {
 
   export enum Status {
     Ok = "ok",
+    Cancelled = "cancelled",
+    Postponed = "postponed",
   }
 
   export enum Type {

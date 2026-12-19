@@ -3,11 +3,27 @@ import Image from "next/image";
 import { Fragment } from "react";
 import vulvaVLogo from "../public/vulvatorious_v_logo.png";
 import { jsonLd, musicEvent } from "./event-schema";
-import { getUpcomingShows, otherPerformers, venueLink } from "./shows";
+import {
+  getUpcomingShows,
+  otherPerformers,
+  statusLabel,
+  venueLink,
+} from "./shows";
 
 // Show dates are local calendar dates (YYYY-MM-DD), so "today" is judged in Copenhagen.
 const todayInCopenhagen = () =>
   new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Copenhagen" });
+// Seconds until the next midnight in Copenhagen, when "today" moves on.
+const secondsUntilCopenhagenMidnight = () => {
+  const [h, m, s] = new Date()
+    .toLocaleTimeString("en-GB", {
+      timeZone: "Europe/Copenhagen",
+      hour12: false,
+    })
+    .split(":")
+    .map(Number);
+  return 86400 - ((h % 24) * 3600 + m * 60 + s);
+};
 const formatShowDate = (date: string) =>
   new Date(date).toLocaleDateString("da", { timeZone: "UTC" });
 
@@ -17,9 +33,16 @@ export default async function Home() {
   "use cache";
   const upcoming = await getUpcomingShows();
   // With Cache Components, fetch's next.revalidate is ignored; cacheLife sets the lifetime.
-  // If Songkick failed, retry within minutes instead of hiding the shows for an hour.
-  if (upcoming) cacheLife("hours");
-  else cacheLife("minutes");
+  if (upcoming) {
+    // Refresh hourly, and never serve this render past midnight: it decides which show is
+    // "today", and a stale-while-revalidate copy would hand the day's first visitor
+    // yesterday's page. (expire has to be at least 5 minutes to stay prerenderable.)
+    const expire = Math.max(300, secondsUntilCopenhagenMidnight());
+    cacheLife({ stale: 300, revalidate: Math.min(3600, expire - 60), expire });
+  } else {
+    // If Songkick failed, retry within minutes instead of hiding the shows for an hour.
+    cacheLife("minutes");
+  }
   const shows = upcoming ?? [];
 
   return (
@@ -90,9 +113,14 @@ export default async function Home() {
               const title =
                 show.seriesName || (show.venue.id ? show.venue.name : null);
               const others = otherPerformers(show);
+              const off = statusLabel(show);
               return (
                 <div key={show.id} className="flex flex-col">
-                  <a target="_blank" href={show.uri} className="text-6xl">
+                  <a
+                    target="_blank"
+                    href={show.uri}
+                    className={off ? "text-6xl line-through" : "text-6xl"}
+                  >
                     <time
                       title={[show.date, show.time].filter(Boolean).join(" ")}
                       dateTime={show.datetime ?? show.date}
@@ -102,6 +130,9 @@ export default async function Home() {
                         : formatShowDate(show.date)}
                     </time>
                   </a>
+                  {off ? (
+                    <div className="text-2xl leading-none">{off}</div>
+                  ) : null}
                   <a
                     className="text-3xl leading-none"
                     target="_blank"
@@ -134,7 +165,7 @@ export default async function Home() {
                       </span>
                     </div>
                   ) : null}
-                  {show.ticketLink ? (
+                  {show.ticketLink && !off ? (
                     <a
                       target="_blank"
                       className="leading-none"

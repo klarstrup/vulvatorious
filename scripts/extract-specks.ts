@@ -7,7 +7,7 @@
 import { writeFile } from "node:fs/promises";
 import sharp from "sharp";
 
-const SOURCE = "public/illustration_wo_squid.png";
+const SOURCE = "art/illustration_wo_squid.png";
 const ATLAS = "public/marine-snow-specks.png";
 const META = "app/marine-snow-specks.json";
 

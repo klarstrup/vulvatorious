@@ -104,5 +104,11 @@ export const venueLink = (show: Show) =>
       .join(", "),
   )}`;
 
+/** Why a show is not going ahead as listed ("cancelled" or "postponed"), or null if it is. */
+export const statusLabel = (show: Show): "cancelled" | "postponed" | null =>
+  show.status === "cancelled" || show.status === "postponed"
+    ? show.status
+    : null;
+
 export const otherPerformers = (show: Show) =>
   show.performers.filter((p) => p.name !== BAND_NAME);

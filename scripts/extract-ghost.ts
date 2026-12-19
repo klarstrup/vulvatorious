@@ -12,7 +12,7 @@
 import { writeFile } from "node:fs/promises";
 import sharp from "sharp";
 
-const SOURCE = "public/illustration_wo_squid.png";
+const SOURCE = "art/illustration_wo_squid.png";
 const BASE = "public/backdrop.png";
 const GHOST = "public/ghost-squid.png";
 const META = "app/ghost-squid.json";

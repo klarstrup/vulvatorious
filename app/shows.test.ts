@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { musicEvent } from "./event-schema";
-import { toShow, venueLink } from "./shows";
+import { statusLabel, toShow, venueLink } from "./shows";
 import type { Songkick } from "./songkick";
 
 const event = {
@@ -140,5 +140,17 @@ describe("musicEvent", () => {
     expect(musicEvent(show).eventStatus).toBe(
       "https://schema.org/EventCancelled",
     );
+  });
+});
+
+describe("statusLabel", () => {
+  const show = (status: `${Songkick.Status}`) =>
+    toShow({ ...event, status: status as Songkick.Status }, null, null);
+  test("is null for a show that is on", () => {
+    expect(statusLabel(show("ok"))).toBeNull();
+  });
+  test("names cancelled and postponed shows", () => {
+    expect(statusLabel(show("cancelled"))).toBe("cancelled");
+    expect(statusLabel(show("postponed"))).toBe("postponed");
   });
 });
