@@ -46,16 +46,24 @@
         padding: 16px;
         letter-spacing: -0.03125em;
       }
-      /* The rider must print on one A4 sheet (tests/rider-print.test.ts checks it). The page
-         settings ask for A4 with fixed margins, so browsers' own defaults can't push the logo
-         onto a second page; on paper the margins replace the body's padding. */
+      /* The rider must print on one sheet of A4 or US Letter (tests/rider-print.test.ts checks
+         both). Fixed margins keep browsers' own defaults from pushing the logo onto a second
+         page; on paper they replace the body's padding. No page size is set, so the rider is
+         laid out on whichever paper is chosen. */
       @page {
-        size: A4;
         margin: 10mm;
       }
       @media print {
         body {
           padding: 0;
+        }
+      }
+      /* Letter is shorter than A4, so there the sheet is shrunk a little to stay on one page.
+         Letter is told apart by its squatter shape (about 1:1.29 against A4's 1:1.41), which
+         holds whether a browser measures the whole sheet or only the area inside the margins. */
+      @media print and (min-aspect-ratio: 1000/1380) {
+        body {
+          zoom: 0.92;
         }
       }
       .columns {

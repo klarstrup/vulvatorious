@@ -1,5 +1,6 @@
-// The rider is handed to venues as one printed A4 sheet. This prints it with Chrome (installed
-// on GitHub's runners and most dev machines) and fails if anything spills onto a second page.
+// The rider is handed to venues as one printed sheet, A4 or US Letter. This prints it with Chrome
+// (installed on GitHub's runners and most dev machines) and fails if anything spills onto a
+// second page.
 import { afterAll, beforeAll, expect, test } from "bun:test";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
@@ -38,24 +39,24 @@ async function openRider({ fonts = true } = {}): Promise<Page> {
 const pageCount = (pdf: Buffer) =>
   pdf.toString("latin1").match(/\/Type\s*\/Page[^s]/g)?.length ?? 0;
 
-test("the rider prints on one A4 page with its own page settings", async () => {
-  const page = await openRider();
-  const pdf = await page.pdf({ preferCSSPageSize: true });
-  expect(pageCount(pdf)).toBe(1);
-}, 30_000);
+const chromeDefaultMargins = {
+  top: "0.4in",
+  bottom: "0.4in",
+  left: "0.4in",
+  right: "0.4in",
+};
 
-test("the rider prints on one A4 page with Chrome's default margins", async () => {
-  const page = await openRider();
-  const margin = "0.4in";
-  const pdf = await page.pdf({
-    format: "A4",
-    margin: { top: margin, bottom: margin, left: margin, right: margin },
-  });
-  expect(pageCount(pdf)).toBe(1);
-}, 30_000);
+for (const format of ["A4", "Letter"] as const) {
+  test(`the rider prints on one ${format} page`, async () => {
+    const page = await openRider();
+    // With the rider's own margins, and with the margins Chrome uses when a page sets none.
+    expect(pageCount(await page.pdf({ format }))).toBe(1);
+    const pdf = await page.pdf({ format, margin: chromeDefaultMargins });
+    expect(pageCount(pdf)).toBe(1);
+  }, 30_000);
 
-test("the rider still fits on one A4 page if its fonts fail to load", async () => {
-  const page = await openRider({ fonts: false });
-  const pdf = await page.pdf({ preferCSSPageSize: true });
-  expect(pageCount(pdf)).toBe(1);
-}, 30_000);
+  test(`the rider still fits on one ${format} page if its fonts fail to load`, async () => {
+    const page = await openRider({ fonts: false });
+    expect(pageCount(await page.pdf({ format }))).toBe(1);
+  }, 30_000);
+}
