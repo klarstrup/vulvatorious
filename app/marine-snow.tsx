@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import specksSheet from "../public/marine-snow-specks.png";
+import specksSheet from "../assets/marine-snow-specks.png";
 import specks from "./marine-snow-specks.json";
 
 // Real specks cut from the backdrop photo by scripts/extract-specks.ts (bun run specks).

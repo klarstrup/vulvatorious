@@ -1,7 +1,8 @@
 import { cacheLife } from "next/cache";
 import Image from "next/image";
 import { Fragment } from "react";
-import vulvaVLogo from "../public/vulvatorious_v_logo.png";
+import vulvaVLogo from "../assets/vulvatorious_v_logo.png";
+import { secondsUntilCopenhagenMidnight, todayInCopenhagen } from "./dates";
 import { jsonLd, musicEvent } from "./event-schema";
 import {
   getUpcomingShows,
@@ -10,21 +11,6 @@ import {
   statusLabel,
   venueLink,
 } from "./shows";
-
-// Show dates are local calendar dates (YYYY-MM-DD), so "today" is judged in Copenhagen.
-const todayInCopenhagen = () =>
-  new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Copenhagen" });
-// Seconds until the next midnight in Copenhagen, when "today" moves on.
-const secondsUntilCopenhagenMidnight = () => {
-  const [h, m, s] = new Date()
-    .toLocaleTimeString("en-GB", {
-      timeZone: "Europe/Copenhagen",
-      hour12: false,
-    })
-    .split(":")
-    .map(Number);
-  return 86400 - ((h % 24) * 3600 + m * 60 + s);
-};
 
 const logoSizes = "(max-width: 533px) 75vw, 400px";
 // The logo's shadow: blurred dark copies under it that follow the water light (globals.css).

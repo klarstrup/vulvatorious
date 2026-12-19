@@ -4,8 +4,8 @@
 //   bun run ghost
 //
 // The painting is light laid over a dark starfield, so it is separated as the light it adds:
-// public/backdrop.png is the photo with that light taken out (every star and speck stays put)
-// and public/ghost-squid.png is the light alone, on black, cropped. Drawn on top of each other
+// assets/backdrop.png is the photo with that light taken out (every star and speck stays put)
+// and assets/ghost-squid.png is the light alone, on black, cropped. Drawn on top of each other
 // with additive blending they give back the original exactly; when the ghost moves, the
 // painting glides over the stars instead of uncovering anything. app/ghost-squid.json has the
 // crop in source pixels.
@@ -13,8 +13,8 @@ import { writeFile } from "node:fs/promises";
 import sharp from "sharp";
 
 const SOURCE = "art/illustration_wo_squid.png";
-const BASE = "public/backdrop.png";
-const GHOST = "public/ghost-squid.png";
+const BASE = "assets/backdrop.png";
+const GHOST = "assets/ghost-squid.png";
 const META = "app/ghost-squid.json";
 
 // Outline around the painting, in source pixels, kept clear of the speckled haze below it.

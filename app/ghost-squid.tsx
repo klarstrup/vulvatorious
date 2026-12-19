@@ -1,5 +1,5 @@
 import Image from "next/image";
-import ghost from "../public/ghost-squid.png";
+import ghost from "../assets/ghost-squid.png";
 import crop from "./ghost-squid.json";
 
 const pct = (part: number, whole: number) => `${(part / whole) * 100}%`;

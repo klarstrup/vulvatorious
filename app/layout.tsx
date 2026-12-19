@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Averia_Libre } from "next/font/google";
 import Image from "next/image";
-import BG from "../public/backdrop.png";
+import BG from "../assets/backdrop.png";
 import "./globals.css";
 import { GhostSquid } from "./ghost-squid";
 import { MarineSnow } from "./marine-snow";

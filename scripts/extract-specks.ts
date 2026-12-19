@@ -3,12 +3,12 @@
 //
 //   bun run specks
 //
-// Writes public/marine-snow-specks.png (specks as light on black) and app/marine-snow-specks.json.
+// Writes assets/marine-snow-specks.png (specks as light on black) and app/marine-snow-specks.json.
 import { writeFile } from "node:fs/promises";
 import sharp from "sharp";
 
 const SOURCE = "art/illustration_wo_squid.png";
-const ATLAS = "public/marine-snow-specks.png";
+const ATLAS = "assets/marine-snow-specks.png";
 const META = "app/marine-snow-specks.json";
 
 const BG_RADIUS = 10; // local background = mean of this neighbourhood
