@@ -10,7 +10,8 @@
     "ci": "bun run build && bunx npm-run-all --parallel ts lint test",
     "ts": "bun check",
     "test": "bun test",
-    "specks": "bun scripts/extract-specks.ts"
+    "specks": "bun scripts/extract-specks.ts",
+    "ghost": "bun scripts/extract-ghost.ts"
   },
   "dependencies": {
     "next": "16.5.3",

@@ -47,6 +47,92 @@ body {
 }
 
 /*
+ * The ghost squid (ghost-squid.tsx). .ghost-art is laid over the backdrop exactly as
+ * object-cover places the photo (a box of the photo's shape, centred, covering the backdrop),
+ * so the ghost lands where it was painted. Its light is added onto the backdrop
+ * (plus-lighter), which is how it was taken out.
+ */
+.ghost-art {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100cqw, 100cqh);
+  translate: -50% -50%;
+  pointer-events: none;
+  mix-blend-mode: plus-lighter;
+}
+.ghost-squid {
+  position: absolute;
+}
+/* A slow, uneven wander, like something keeping its place against a current. */
+.ghost-swim {
+  position: absolute;
+  inset: 0;
+  animation: ghost-wander 90s ease-in-out infinite alternate;
+}
+@keyframes ghost-wander {
+  0% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  30% {
+    translate: -0.8% 0.6%;
+    rotate: -0.5deg;
+  }
+  55% {
+    translate: 0.4% -0.5%;
+    rotate: 0.3deg;
+  }
+  80% {
+    translate: -0.3% 1%;
+    rotate: 0.6deg;
+  }
+  100% {
+    translate: 0.7% 0.2%;
+    rotate: -0.2deg;
+  }
+}
+/*
+ * A squid's jet, slowed right down: the mantle (lower right) draws in along the body, which
+ * runs down-right at about 39 degrees, eases it forward, then it drifts back.
+ */
+.ghost-pulse {
+  position: absolute;
+  inset: 0;
+  transform-origin: 72% 68%;
+  animation: ghost-jet 24s ease-in-out infinite;
+}
+@keyframes ghost-jet {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(39deg) scale(1, 1) rotate(-39deg);
+  }
+  18% {
+    transform: translate(-0.15%, -0.15%) rotate(39deg) scale(0.988, 1.008)
+      rotate(-39deg);
+  }
+  40% {
+    transform: translate(0.9%, 0.7%) rotate(39deg) scale(1.006, 0.997)
+      rotate(-39deg);
+  }
+  70% {
+    transform: translate(0.5%, 0.4%) rotate(39deg) scale(1, 1) rotate(-39deg);
+  }
+}
+/* A second helping of its light, brightening it as the water light surges. */
+.ghost-glow {
+  mix-blend-mode: plus-lighter;
+  opacity: calc(var(--water-light, 0) * 0.3);
+  will-change: opacity;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ghost-swim,
+  .ghost-pulse {
+    animation: none;
+  }
+}
+
+/*
  * The logo's blurred dark copies are its shadow. The water light comes from the upper left,
  * so as it surges the shadow darkens, spreads and is thrown further down-right; as it fades
  * the shadow thins and creeps back up-left. As the light patches roam along their edges, the

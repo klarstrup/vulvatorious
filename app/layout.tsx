@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Averia_Libre } from "next/font/google";
 import Image from "next/image";
-import BG from "../public/illustration_wo_squid.png";
+import BG from "../public/backdrop.png";
 import "./globals.css";
+import { GhostSquid } from "./ghost-squid";
 import { MarineSnow } from "./marine-snow";
 import { WaterLight } from "./water-light";
 import { siteUrl } from "./site";
@@ -25,17 +26,19 @@ export default function RootLayout({
       <body
         className={`min-h-full flex flex-col text-white bg-black p-10 ${averiaLibre.className}`}
       >
-        <div className="fixed inset-0 -z-10">
+        <div className="fixed inset-0 -z-10 [container-type:size]">
           <Image
             src={BG}
             alt=""
             fill
-            sizes="100vw"
+            // Covering the screen, the square photo is as wide as the screen's longer side.
+            sizes="100vmax"
             quality={100}
             placeholder="blur"
             preload
             className="object-cover"
           />
+          <GhostSquid />
           <WaterLight />
           <MarineSnow backdropWidth={BG.width} backdropHeight={BG.height} />
         </div>
