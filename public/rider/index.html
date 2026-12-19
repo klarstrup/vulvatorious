@@ -58,6 +58,18 @@
           padding: 0;
         }
       }
+      .columns {
+        display: flex;
+        justify-content: space-around;
+        gap: 40px;
+      }
+      /* Phones: one column, so the lists aren't squeezed to a few words a line. */
+      @media screen and (max-width: 600px) {
+        .columns {
+          flex-direction: column;
+          gap: 0;
+        }
+      }
       table {
         width: 100%;
         border-collapse: collapse;
@@ -266,7 +278,7 @@
           3m+
         </text>
       </svg>
-      <div style="display: flex; justify-content: space-around; gap: 40px">
+      <div class="columns">
         <div style="flex: 2; text-align: left">
           <h2>Input List</h2>
           <table>
