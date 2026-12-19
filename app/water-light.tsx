@@ -102,15 +102,17 @@ export function WaterLight() {
     let frame = 0;
     const rest = rests();
 
-    // Elements that follow the light (the logo's shadow). Setting the values on them alone,
-    // rather than on the whole document, keeps the per-frame style work to these few elements.
-    const followers = document.getElementsByClassName("follows-water-light");
+    // The light's values for what follows it (the logo's shadow, the ghost squid), kept in a
+    // stylesheet of this component's own: a rule for .follows-water-light, rewritten each frame.
+    // React never sees them, so they can't clash with hydration (which may still be under way
+    // for the page when this starts), and only the elements the rule matches restyle.
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync(".follows-water-light {}");
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+    const shared = (sheet.cssRules[0] as CSSStyleRule).style;
     const share = (name: string, value: string | null) => {
-      for (const el of followers) {
-        const style = (el as HTMLElement).style;
-        if (value === null) style.removeProperty(name);
-        else style.setProperty(name, value);
-      }
+      if (value === null) shared.removeProperty(name);
+      else shared.setProperty(name, value);
     };
 
     const tick = (now: number) => {
@@ -175,7 +177,9 @@ export function WaterLight() {
     return () => {
       cancelAnimationFrame(frame);
       reducedMotion.removeEventListener("change", start);
-      clearShared();
+      document.adoptedStyleSheets = document.adoptedStyleSheets.filter(
+        (adopted) => adopted !== sheet,
+      );
     };
   }, []);
 
