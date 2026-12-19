@@ -9,10 +9,12 @@ const PUBLIC = path.join(import.meta.dir, "../public");
 const ORIGIN = "http://rider.test";
 
 let browser: Browser;
+// A cold Chrome start on a busy CI runner can take longer than the 5 s default for hooks.
+const LAUNCH_TIMEOUT = 60_000;
 beforeAll(async () => {
-  browser = await chromium.launch({ channel: "chrome" });
-});
-afterAll(() => browser?.close());
+  browser = await chromium.launch({ channel: "chrome", timeout: LAUNCH_TIMEOUT });
+}, LAUNCH_TIMEOUT);
+afterAll(() => browser?.close(), LAUNCH_TIMEOUT);
 
 /** Opens the rider with public/ served from disk, so no Next.js server is needed. */
 async function openRider({ fonts = true } = {}): Promise<Page> {
