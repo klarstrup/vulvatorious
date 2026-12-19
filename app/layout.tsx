@@ -26,7 +26,9 @@ export default function RootLayout({
       <body
         className={`min-h-full flex flex-col text-white bg-black p-10 ${averiaLibre.className}`}
       >
-        <div className="fixed inset-0 -z-10 [container-type:size]">
+        {/* Clipped, so the backdrop's oversized layers never make the page wider than the screen
+            (iOS Safari would zoom the whole page out to fit them). */}
+        <div className="fixed inset-0 -z-10 overflow-hidden [container-type:size]">
           <Image
             src={BG}
             alt=""
