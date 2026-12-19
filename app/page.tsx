@@ -28,6 +28,13 @@ const formatShowDate = (date: string) =>
   new Date(date).toLocaleDateString("da", { timeZone: "UTC" });
 
 const logoSizes = "(max-width: 533px) 75vw, 400px";
+// The logo's shadow: blurred dark copies under it that follow the water light (globals.css).
+// reach scales how far each one is thrown; the sharp one only shows when the light surges.
+const LOGO_SHADOWS = [
+  { blur: 60, reach: 1 },
+  { blur: 30, reach: 0.5 },
+  { blur: 10, reach: 0.8, sharp: true },
+];
 
 export default async function Home() {
   "use cache";
@@ -55,51 +62,28 @@ export default async function Home() {
           className="relative w-[75vw] max-w-100 self-start"
           style={{ aspectRatio: `${vulvaVLogo.width} / ${vulvaVLogo.height}` }}
         >
-          <Image
-            src={vulvaVLogo}
-            alt=""
-            sizes={logoSizes}
-            preload
-            fetchPriority="high"
-            style={{
-              filter: "blur(60px)",
-              width: "100%",
-              height: "auto",
-              ["--shadow-reach" as string]: 1,
-            }}
-            className="follows-water-light logo-shadow absolute inset-0"
-          />
-          <Image
-            src={vulvaVLogo}
-            alt=""
-            sizes={logoSizes}
-            loading="eager"
-            style={{
-              filter: "blur(30px)",
-              width: "100%",
-              height: "auto",
-              ["--shadow-reach" as string]: 0.5,
-            }}
-            className="follows-water-light logo-shadow absolute inset-0"
-          />
-          <Image
-            src={vulvaVLogo}
-            alt=""
-            sizes={logoSizes}
-            loading="eager"
-            style={{
-              filter: "blur(10px)",
-              width: "100%",
-              height: "auto",
-              ["--shadow-reach" as string]: 0.8,
-            }}
-            className="follows-water-light logo-shadow logo-shadow-sharp absolute inset-0"
-          />
+          {LOGO_SHADOWS.map(({ blur, reach, sharp }) => (
+            <Image
+              key={blur}
+              src={vulvaVLogo}
+              alt=""
+              sizes={logoSizes}
+              loading="eager"
+              style={{
+                filter: `blur(${blur}px)`,
+                width: "100%",
+                height: "auto",
+                ["--shadow-reach" as string]: reach,
+              }}
+              className={`follows-water-light logo-shadow ${sharp ? "logo-shadow-sharp " : ""}absolute inset-0`}
+            />
+          ))}
           <Image
             src={vulvaVLogo}
             alt="Vulvatorious"
             sizes={logoSizes}
-            loading="eager"
+            preload
+            fetchPriority="high"
             style={{ filter: "invert(1)", width: "100%", height: "auto" }}
             className="absolute inset-0"
           />
