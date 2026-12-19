@@ -58,7 +58,8 @@ export default async function Home() {
               sizes={logoSizes}
               loading="eager"
               style={{
-                filter: `blur(${blur}px)`,
+                // In rem (the blur values are px at 16px), so it grows with the logo past 1440px.
+                filter: `blur(${blur / 16}rem)`,
                 width: "100%",
                 height: "auto",
                 ["--shadow-reach" as string]: reach,

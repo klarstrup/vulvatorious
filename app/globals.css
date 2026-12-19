@@ -154,10 +154,11 @@ body {
   --surge: calc(var(--water-light, 0.4) - 0.4);
   --reach: var(--shadow-reach, 1);
   opacity: calc(0.15 + var(--water-light, 1) * 0.85);
+  /* In rem, so the throw grows with the logo on large screens (5rem = 80px at 1440 and below). */
   translate: calc(
-      (var(--surge) * 80px - var(--water-light-x, 0) * 22px) * var(--reach)
+      (var(--surge) * 5rem - var(--water-light-x, 0) * 1.375rem) * var(--reach)
     )
-    calc((var(--surge) * 95px - var(--water-light-y, 0) * 30px) * var(--reach));
+    calc((var(--surge) * 5.9375rem - var(--water-light-y, 0) * 1.875rem) * var(--reach));
   scale: calc(1 + var(--surge) * 0.18 * var(--reach));
   will-change: opacity, translate, scale;
 }
