@@ -46,6 +46,12 @@
         padding: 16px;
         letter-spacing: -0.03125em;
       }
+      /* On paper the page margins do this job; the padding pushed the logo onto a second A4 page. */
+      @media print {
+        body {
+          padding: 0;
+        }
+      }
       table {
         width: 100%;
         border-collapse: collapse;
@@ -383,7 +389,6 @@
             margin-bottom: 0.5em;
             position: relative;
             top: 0.25em;
-            filter: invert(1);
           "
       /></a>
     </center>

@@ -16,9 +16,10 @@ const artwork = await sharp("art/illustration.png")
   .extract({ left: 0, top: WIDTH - HEIGHT, width: WIDTH, height: HEIGHT })
   .toBuffer();
 
-// The wordmark, upper left.
+// The wordmark, upper left, in white (the file is black, for the printed rider).
 const logo = await sharp("public/vulvatorious_logo_tight.png")
   .resize({ width: 620 })
+  .negate({ alpha: false })
   .toBuffer();
 
 await sharp(artwork)
