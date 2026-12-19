@@ -25,7 +25,7 @@ jobs:
       - uses: actions/cache@v6
         with:
           path: .next/cache
-          key: next-${{ runner.os }}-${{ hashFiles('bun.lock') }}-${{ hashFiles('app/**', 'public/**', 'next.config.ts') }}
+          key: next-${{ runner.os }}-${{ hashFiles('bun.lock') }}-${{ hashFiles('app/**', 'assets/**', 'public/**', 'next.config.ts') }}
           restore-keys: |
             next-${{ runner.os }}-${{ hashFiles('bun.lock') }}-
 

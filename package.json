@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "oxlint --deny-warnings --report-unused-disable-directives",
-    "ci": "bun run build && bunx npm-run-all --parallel ts lint test",
+    "ci": "bun run build && bun run --parallel ts lint test",
     "ts": "bun check",
     "test": "bun test",
     "specks": "bun scripts/extract-specks.ts",
