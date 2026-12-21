@@ -44,7 +44,7 @@ export default async function Home() {
     // Spans the full screen width (cancelling the body's side padding) and clips sideways there,
     // so the logo's shadow can drift off-screen without making the page wider than the screen
     // (iOS Safari would zoom the whole page out to fit it).
-    <main className="-mx-10 px-10 overflow-x-clip h-full flex-1 flex flex-col items-center justify-center">
+    <main className="-mx-10 px-20 py-10 overflow-x-clip h-full flex-1 flex flex-col items-center justify-center">
       <div className="flex w-full flex-row-reverse items-center justify-evenly flex-wrap">
         <div
           className="relative w-[75vw] max-w-100 self-start"

@@ -31,7 +31,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`h-full antialiased`}>
       <body
-        className={`min-h-full flex flex-col text-white bg-black p-10 ${avariaLibreLocal.className}`}
+        className={`min-h-full flex flex-col text-white bg-black ${avariaLibreLocal.className}`}
       >
         {/* Clipped, so the backdrop's oversized layers never make the page wider than the screen
             (iOS Safari would zoom the whole page out to fit them). */}
