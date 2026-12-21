@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
-import { Averia_Libre } from "next/font/google";
+import localFont from "next/font/local";
 import Image from "next/image";
 import BG from "../assets/backdrop.png";
-import "./globals.css";
 import { GhostSquid } from "./ghost-squid";
+import "./globals.css";
 import { MarineSnow } from "./marine-snow";
-import { WaterLight } from "./water-light";
 import { siteUrl } from "./site";
+import { WaterLight } from "./water-light";
 
-const averiaLibre = Averia_Libre({ weight: "400", display: "block" });
+const avariaLibreLocal = localFont({
+  src: "../public/avaria-libre-400.woff2",
+  weight: "400",
+  display: "block",
+});
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
@@ -27,11 +31,11 @@ export default function RootLayout({
   return (
     <html lang="en" className={`h-full antialiased`}>
       <body
-        className={`min-h-full flex flex-col text-white bg-black p-10 ${averiaLibre.className}`}
+        className={`min-h-full flex flex-col text-white bg-black p-10 ${avariaLibreLocal.className}`}
       >
         {/* Clipped, so the backdrop's oversized layers never make the page wider than the screen
             (iOS Safari would zoom the whole page out to fit them). */}
-        <div className="fixed inset-0 -z-10 overflow-hidden [container-type:size]">
+        <div className="fixed inset-0 -z-10 overflow-hidden @container-size">
           <Image
             src={BG}
             alt=""
