@@ -111,6 +111,7 @@ export default async function Home() {
                       {!show.endDate && show.date === todayInCopenhagen()
                         ? "today"
                         : showDates(show).map((part, i) => (
+                            // oxlint-disable-next-line react/no-array-index-key -- the two halves of one date
                             <Fragment key={i}>
                               {i ? <wbr /> : null}
                               {part}

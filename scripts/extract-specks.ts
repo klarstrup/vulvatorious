@@ -127,7 +127,7 @@ const random = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32;
 const pick = (list: Speck[], count: number) =>
   list
     .map((s) => [random(), s] as const)
-    .sort((a, b) => a[0] - b[0])
+    .toSorted((a, b) => a[0] - b[0])
     .slice(0, count)
     .map(([, s]) => s);
 
