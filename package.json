@@ -13,7 +13,8 @@
     "specks": "bun scripts/extract-specks.ts",
     "ghost": "bun scripts/extract-ghost.ts",
     "og": "bun scripts/og-image.ts",
-    "favicon": "bun scripts/favicon.ts"
+    "favicon": "bun scripts/favicon.ts",
+    "bandcamp": "bun scripts/bandcamp-merch.ts"
   },
   "dependencies": {
     "next": "16.5.3",

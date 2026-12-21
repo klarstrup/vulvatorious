@@ -1,0 +1,1002 @@
+[
+  {
+    "slug": "t-shirt-v-logo-backpiece",
+    "bandcampId": 2027612092,
+    "title": "T-shirt - V-logo & backpiece",
+    "type": "T-Shirt/Shirt",
+    "album": null,
+    "url": "https://vulvatorious.bandcamp.com/merch/t-shirt-v-logo-backpiece",
+    "sku": "V-TSVL",
+    "price": 250,
+    "currency": "DKK",
+    "quantityAvailable": 30,
+    "editionSize": null,
+    "description": "Unisex fit – available from XS to 3XL.\nCertified GOTS, OEKO-TEX, Vegan, and Fair Wear – for a responsible and high-quality choice.",
+    "optionsTitle": "Shirt size",
+    "options": [
+      {
+        "title": "XS",
+        "sku": "V-TSVL-0",
+        "quantityAvailable": 3
+      },
+      {
+        "title": "S",
+        "sku": "V-TSVL-1",
+        "quantityAvailable": 2
+      },
+      {
+        "title": "M",
+        "sku": "V-TSVL-2",
+        "quantityAvailable": 5
+      },
+      {
+        "title": "L",
+        "sku": "V-TSVL-3",
+        "quantityAvailable": 4
+      },
+      {
+        "title": "XL",
+        "sku": "V-TSVL-4",
+        "quantityAvailable": 10
+      },
+      {
+        "title": "2XL",
+        "sku": "V-TSVL-5",
+        "quantityAvailable": 2
+      },
+      {
+        "title": "3XL",
+        "sku": "V-TSVL-6",
+        "quantityAvailable": 4
+      }
+    ],
+    "images": [
+      {
+        "src": "/bandcamp/t-shirt-v-logo-backpiece-1.jpg",
+        "width": 1200,
+        "height": 900,
+        "source": "https://f4.bcbits.com/img/49281495_0.jpg",
+        "focus": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "src": "/bandcamp/t-shirt-v-logo-backpiece-2.jpg",
+        "width": 1200,
+        "height": 900,
+        "source": "https://f4.bcbits.com/img/49281500_0.jpg",
+        "focus": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "src": "/bandcamp/t-shirt-v-logo-backpiece-3.jpg",
+        "width": 1738,
+        "height": 2048,
+        "source": "https://f4.bcbits.com/img/49286764_0.jpg",
+        "focus": {
+          "x": 0.5,
+          "y": 0.35
+        }
+      }
+    ],
+    "date": "2026-12-18"
+  },
+  {
+    "slug": "t-shirt-logo-black",
+    "bandcampId": 1099583150,
+    "title": "T-Shirt – Logo (Black)",
+    "type": "T-Shirt/Shirt",
+    "album": null,
+    "url": "https://vulvatorious.bandcamp.com/merch/t-shirt-logo-black",
+    "sku": "V-VTS",
+    "price": 200,
+    "currency": "DKK",
+    "quantityAvailable": 23,
+    "editionSize": null,
+    "description": "Unisex fit – available from XS to 3XL.\nCertified GOTS, OEKO-TEX, Vegan, and Fair Wear – for a responsible and high-quality choice.",
+    "optionsTitle": "Shirt size",
+    "options": [
+      {
+        "title": "XS",
+        "sku": "V-VTS-SS",
+        "quantityAvailable": 1
+      },
+      {
+        "title": "S",
+        "sku": "V-VTS-SS-1",
+        "quantityAvailable": 1
+      },
+      {
+        "title": "M",
+        "sku": "V-VTS-SS-2",
+        "quantityAvailable": 4
+      },
+      {
+        "title": "L",
+        "sku": "V-VTS-SS-3",
+        "quantityAvailable": 2
+      },
+      {
+        "title": "XL",
+        "sku": "V-VTS-SS-4",
+        "quantityAvailable": 7
+      },
+      {
+        "title": "XXl",
+        "sku": "V-VTS-SS-5",
+        "quantityAvailable": 6
+      },
+      {
+        "title": "3XL",
+        "sku": "V-VTS-SS-6",
+        "quantityAvailable": 2
+      }
+    ],
+    "images": [
+      {
+        "src": "/bandcamp/t-shirt-logo-black-1.jpg",
+        "width": 1739,
+        "height": 2400,
+        "source": "https://f4.bcbits.com/img/27858319_0.jpg",
+        "focus": {
+          "x": 0.5,
+          "y": 0.3
+        }
+      }
+    ],
+    "date": "2022-02-26"
+  },
+  {
+    "slug": "t-shirt-logo-white",
+    "bandcampId": 2389458021,
+    "title": "T-Shirt – Logo (White)",
+    "type": "T-Shirt/Shirt",
+    "album": null,
+    "url": "https://vulvatorious.bandcamp.com/merch/t-shirt-logo-white",
+    "sku": "V-VTSL",
+    "price": 200,
+    "currency": "DKK",
+    "quantityAvailable": 28,
+    "editionSize": null,
+    "description": "Unisex fit – available from XS to 3XL.\n\nCertified GOTS, OEKO-TEX, Vegan, and Fair Wear – for a responsible and high-quality choice.",
+    "optionsTitle": "Size",
+    "options": [
+      {
+        "title": "XS",
+        "sku": "V-VTSL-S",
+        "quantityAvailable": 3
+      },
+      {
+        "title": "S",
+        "sku": "V-VTSL-S-1",
+        "quantityAvailable": 3
+      },
+      {
+        "title": "M",
+        "sku": "V-VTSL-S-2",
+        "quantityAvailable": 4
+      },
+      {
+        "title": "L",
+        "sku": "V-VTSL-S-3",
+        "quantityAvailable": 7
+      },
+      {
+        "title": "XL",
+        "sku": "V-VTSL-S-4",
+        "quantityAvailable": 5
+      },
+      {
+        "title": "XXL",
+        "sku": "V-VTSL-S-5",
+        "quantityAvailable": 3
+      },
+      {
+        "title": "3XL",
+        "sku": "V-VTSL-S-6",
+        "quantityAvailable": 3
+      }
+    ],
+    "images": [
+      {
+        "src": "/bandcamp/t-shirt-logo-white-1.jpg",
+        "width": 1800,
+        "height": 2400,
+        "source": "https://f4.bcbits.com/img/40043945_0.jpg",
+        "focus": {
+          "x": 0.5,
+          "y": 0.4
+        }
+      },
+      {
+        "src": "/bandcamp/t-shirt-logo-white-2.jpg",
+        "width": 1536,
+        "height": 2048,
+        "source": "https://f4.bcbits.com/img/41048071_0.jpg",
+        "focus": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      }
+    ],
+    "date": "2025-06-13"
+  },
+  {
+    "slug": "embroided-logo-cap-black",
+    "bandcampId": 1697820099,
+    "title": "Embroided Logo Cap (Black)",
+    "type": "Hat",
+    "album": null,
+    "url": "https://vulvatorious.bandcamp.com/merch/embroided-logo-cap-black",
+    "sku": "V-ELCB",
+    "price": 180,
+    "currency": "DKK",
+    "quantityAvailable": 4,
+    "editionSize": null,
+    "description": "100% cotton cap with embroidered Vulvatorious logo.\nOne size – fits slightly large.\nAdjustable tightening strap at the back.",
+    "optionsTitle": null,
+    "options": [],
+    "images": [
+      {
+        "src": "/bandcamp/embroided-logo-cap-black-1.jpg",
+        "width": 1800,
+        "height": 2400,
+        "source": "https://f4.bcbits.com/img/40117084_0.jpg",
+        "focus": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      }
+    ],
+    "date": "2025-06-21"
+  },
+  {
+    "slug": "vulva-patch",
+    "bandcampId": 2311502931,
+    "title": "Vulva Patch",
+    "type": "Button/Pin/Patch",
+    "album": null,
+    "url": "https://vulvatorious.bandcamp.com/merch/vulva-patch",
+    "sku": "V-VP",
+    "price": 60,
+    "currency": "DKK",
+    "quantityAvailable": 48,
+    "editionSize": null,
+    "description": "11 x 4,5 cm",
+    "optionsTitle": null,
+    "options": [],
+    "images": [
+      {
+        "src": "/bandcamp/vulva-patch-1.jpg",
+        "width": 1800,
+        "height": 2400,
+        "source": "https://f4.bcbits.com/img/29383191_0.jpg",
+        "focus": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      }
+    ],
+    "date": "2022-07-29"
+  },
+  {
+    "slug": "vulva-mug",
+    "bandcampId": 2050231505,
+    "title": "Vulva Mug",
+    "type": "Other",
+    "album": null,
+    "url": "https://vulvatorious.bandcamp.com/merch/vulva-mug",
+    "sku": "V-ML",
+    "price": 120,
+    "currency": "DKK",
+    "quantityAvailable": 17,
+    "editionSize": null,
+    "description": "Black mug for your dark drinks.\nPlease be aware that the product is fragile — we will try to pack it responsibly. \nLocal pick-up is also an option.",
+    "optionsTitle": null,
+    "options": [],
+    "images": [
+      {
+        "src": "/bandcamp/vulva-mug-1.jpg",
+        "width": 1800,
+        "height": 2400,
+        "source": "https://f4.bcbits.com/img/41787541_0.jpg",
+        "focus": {
+          "x": 0.5,
+          "y": 0.35
+        }
+      },
+      {
+        "src": "/bandcamp/vulva-mug-2.jpg",
+        "width": 1800,
+        "height": 2400,
+        "source": "https://f4.bcbits.com/img/41787543_0.jpg",
+        "focus": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      }
+    ],
+    "date": "2025-09-11"
+  },
+  {
+    "slug": "embroided-logo-cap-grey",
+    "bandcampId": 2531550451,
+    "title": "Embroided Logo Cap (Grey)",
+    "type": "Hat",
+    "album": null,
+    "url": "https://vulvatorious.bandcamp.com/merch/embroided-logo-cap-grey",
+    "sku": "V-ELCG",
+    "price": 180,
+    "currency": "DKK",
+    "quantityAvailable": 0,
+    "editionSize": null,
+    "description": "100% cotton cap with embroidered Vulvatorious logo.\nOne size – fits slightly large.\nAdjustable tightening strap at the back.",
+    "optionsTitle": null,
+    "options": [],
+    "images": [
+      {
+        "src": "/bandcamp/embroided-logo-cap-grey-1.jpg",
+        "width": 1800,
+        "height": 2400,
+        "source": "https://f4.bcbits.com/img/40117099_0.jpg",
+        "focus": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      }
+    ],
+    "date": "2025-06-21"
+  },
+  {
+    "slug": "vulva-tote-bag",
+    "bandcampId": 866619865,
+    "title": "Vulva Tote Bag",
+    "type": "Bag",
+    "album": null,
+    "url": "https://vulvatorious.bandcamp.com/merch/vulva-tote-bag",
+    "sku": "V-LTB",
+    "price": 100,
+    "currency": "DKK",
+    "quantityAvailable": 0,
+    "editionSize": null,
+    "description": "Certified: GOTS / Oeko-Tex / Vegan / Fair Wear.\n\nSize: 36 × 36 cm — fits a vinyl record.",
+    "optionsTitle": null,
+    "options": [],
+    "images": [
+      {
+        "src": "/bandcamp/vulva-tote-bag-1.jpg",
+        "width": 1500,
+        "height": 2300,
+        "source": "https://f4.bcbits.com/img/39010743_0.jpg",
+        "focus": {
+          "x": 0.5,
+          "y": 0.6
+        }
+      },
+      {
+        "src": "/bandcamp/vulva-tote-bag-2.jpg",
+        "width": 1800,
+        "height": 2400,
+        "source": "https://f4.bcbits.com/img/41787585_0.jpg",
+        "focus": {
+          "x": 0.5,
+          "y": 0.35
+        }
+      }
+    ],
+    "date": "2025-03-15"
+  },
+  {
+    "slug": "t-shirt-logo-distorted",
+    "bandcampId": 3639016464,
+    "title": "T-Shirt – Logo (Distorted)",
+    "type": "T-Shirt/Shirt",
+    "album": null,
+    "url": "https://vulvatorious.bandcamp.com/merch/t-shirt-logo-distorted",
+    "sku": "V-DLS",
+    "price": 200,
+    "currency": "DKK",
+    "quantityAvailable": 0,
+    "editionSize": null,
+    "description": "Unisex fit – available from XS to 3XL.\nCertified GOTS, OEKO-TEX, Vegan, and Fair Wear – for a responsible and high-quality choice.\n\nPrinted t-shirt with artwork by Kutay Tufekci Feyzi",
+    "optionsTitle": "DISTORTED",
+    "options": [
+      {
+        "title": "XS",
+        "sku": "V-DLS-D",
+        "quantityAvailable": 0
+      },
+      {
+        "title": "S",
+        "sku": "V-DLS-D-1",
+        "quantityAvailable": 0
+      },
+      {
+        "title": "M",
+        "sku": "V-DLS-D-2",
+        "quantityAvailable": 0
+      },
+      {
+        "title": "L",
+        "sku": "V-DLS-D-3",
+        "quantityAvailable": 0
+      },
+      {
+        "title": "XL",
+        "sku": "V-DLS-D-4",
+        "quantityAvailable": 0
+      },
+      {
+        "title": "XXL",
+        "sku": "V-DLS-D-5",
+        "quantityAvailable": 0
+      },
+      {
+        "title": "3XL",
+        "sku": "V-DLS-D-6",
+        "quantityAvailable": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/bandcamp/t-shirt-logo-distorted-1.jpg",
+        "width": 1800,
+        "height": 2400,
+        "source": "https://f4.bcbits.com/img/39010632_0.jpg",
+        "focus": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "src": "/bandcamp/t-shirt-logo-distorted-2.jpg",
+        "width": 2075,
+        "height": 2400,
+        "source": "https://f4.bcbits.com/img/39010635_0.jpg",
+        "focus": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "src": "/bandcamp/t-shirt-logo-distorted-3.jpg",
+        "width": 1800,
+        "height": 2400,
+        "source": "https://f4.bcbits.com/img/39010636_0.jpg",
+        "focus": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      }
+    ],
+    "date": "2025-03-15"
+  },
+  {
+    "slug": "t-shirt-squid",
+    "bandcampId": 1264853379,
+    "title": "T-Shirt - Squid",
+    "type": "T-Shirt/Shirt",
+    "album": null,
+    "url": "https://vulvatorious.bandcamp.com/merch/t-shirt-squid",
+    "sku": "V-VGST",
+    "price": 120,
+    "currency": "DKK",
+    "quantityAvailable": 0,
+    "editionSize": null,
+    "description": "Vulvatorious t-shirt size XS, S, M, L. XL + XXL. Unisex. \n\nHand-printed in Copenhagen using water-based ink on Gildan shirt..\n\nPlease contact us if the desired size is out of stock at the moment or you have a special wish regarding your order, we will do our best to find a solution.\n\n\nWorldwide shipping.",
+    "optionsTitle": "Shirt size",
+    "options": [
+      {
+        "title": "XS",
+        "sku": "V-VGST-SS",
+        "quantityAvailable": 0
+      },
+      {
+        "title": "S",
+        "sku": "V-VGST-SS-1",
+        "quantityAvailable": 0
+      },
+      {
+        "title": "M",
+        "sku": "V-VGST-SS-2",
+        "quantityAvailable": 0
+      },
+      {
+        "title": "L",
+        "sku": "V-VGST-SS-3",
+        "quantityAvailable": 0
+      },
+      {
+        "title": "XL",
+        "sku": "V-VGST-SS-4",
+        "quantityAvailable": 0
+      },
+      {
+        "title": "XXL",
+        "sku": "V-VGST-SS-5",
+        "quantityAvailable": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/bandcamp/t-shirt-squid-1.jpg",
+        "width": 1537,
+        "height": 2033,
+        "source": "https://f4.bcbits.com/img/36299793_0.jpg",
+        "focus": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "src": "/bandcamp/t-shirt-squid-2.jpg",
+        "width": 1920,
+        "height": 2250,
+        "source": "https://f4.bcbits.com/img/36299795_0.jpg",
+        "focus": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "src": "/bandcamp/t-shirt-squid-3.jpg",
+        "width": 1690,
+        "height": 2400,
+        "source": "https://f4.bcbits.com/img/36299796_0.jpg",
+        "focus": {
+          "x": 0.5,
+          "y": 0.45
+        }
+      },
+      {
+        "src": "/bandcamp/t-shirt-squid-4.jpg",
+        "width": 1738,
+        "height": 2400,
+        "source": "https://f4.bcbits.com/img/36299797_0.jpg",
+        "focus": {
+          "x": 0.5,
+          "y": 0.45
+        }
+      }
+    ],
+    "date": "2024-06-12"
+  },
+  {
+    "slug": "t-shirt-vagina-dentata",
+    "bandcampId": 3174776589,
+    "title": "T-Shirt - Vagina Dentata",
+    "type": "T-Shirt/Shirt",
+    "album": null,
+    "url": "https://vulvatorious.bandcamp.com/merch/t-shirt-vagina-dentata",
+    "sku": "V-VDTS",
+    "price": 120,
+    "currency": "DKK",
+    "quantityAvailable": 0,
+    "editionSize": null,
+    "description": "Vulvatorious t-shirt size S, M, L, XL + XXL Unisex. \nOrder now and get free sticker.\n\nWorldwide shipping.\n\nVagina dentata made by TattooedBakers London.",
+    "optionsTitle": "Shirt size",
+    "options": [
+      {
+        "title": "S",
+        "sku": "V-VDTS-SS",
+        "quantityAvailable": 0
+      },
+      {
+        "title": "M",
+        "sku": "V-VDTS-SS-1",
+        "quantityAvailable": 0
+      },
+      {
+        "title": "L",
+        "sku": "V-VDTS-SS-2",
+        "quantityAvailable": 0
+      },
+      {
+        "title": "XL",
+        "sku": "V-VDTS-SS-3",
+        "quantityAvailable": 0
+      },
+      {
+        "title": "XXL",
+        "sku": "V-VDTS-SS-4",
+        "quantityAvailable": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/bandcamp/t-shirt-vagina-dentata-1.jpg",
+        "width": 1108,
+        "height": 1342,
+        "source": "https://f4.bcbits.com/img/27793329_0.jpg",
+        "focus": {
+          "x": 0.5,
+          "y": 0.38
+        }
+      }
+    ],
+    "date": "2022-02-20"
+  },
+  {
+    "slug": "vulvatorious-zine",
+    "bandcampId": 1490129779,
+    "title": "Vulvatorious Zine",
+    "type": "Other",
+    "album": null,
+    "url": "https://vulvatorious.bandcamp.com/merch/vulvatorious-zine",
+    "sku": "",
+    "price": 50,
+    "currency": "DKK",
+    "quantityAvailable": 0,
+    "editionSize": 100,
+    "description": "Vulvatorious Zine\n10 pages",
+    "optionsTitle": null,
+    "options": [],
+    "images": [
+      {
+        "src": "/bandcamp/vulvatorious-zine-1.jpg",
+        "width": 1334,
+        "height": 1332,
+        "source": "https://f4.bcbits.com/img/26012371_0.jpg",
+        "focus": {
+          "x": 0.5,
+          "y": 0.35
+        }
+      }
+    ],
+    "date": "2021-09-04"
+  },
+  {
+    "slug": "vulvatorious-vinyl-lp-ltd-edition-transparent-turquoise-black-splatter",
+    "bandcampId": 3501226059,
+    "title": "Vulvatorious - Ltd edition - Transparent Turquoise Black Splatter",
+    "type": "Vinyl LP",
+    "album": "Vulvatorious",
+    "url": "https://vulvatorious.bandcamp.com/album/vulvatorious",
+    "sku": "V-V-TTAB",
+    "price": 219.95,
+    "currency": "DKK",
+    "quantityAvailable": 0,
+    "editionSize": 25,
+    "description": "180 gr. vinyl in gatefold",
+    "optionsTitle": null,
+    "options": [],
+    "images": [
+      {
+        "src": "/bandcamp/vulvatorious-vinyl-lp-ltd-edition-transparent-turquoise-black-splatter-1.png",
+        "width": 1800,
+        "height": 1740,
+        "source": "https://f4.bcbits.com/img/35081282_0.jpg",
+        "focus": {
+          "x": 0.5,
+          "y": 0.3
+        }
+      }
+    ],
+    "date": "2024-02-13"
+  },
+  {
+    "slug": "vulvatorious-vinyl-lp-black",
+    "bandcampId": 3230226703,
+    "title": "Vulvatorious - Black",
+    "type": "Vinyl LP",
+    "album": "Vulvatorious",
+    "url": "https://vulvatorious.bandcamp.com/album/vulvatorious",
+    "sku": "V-V-SB12",
+    "price": 200,
+    "currency": "DKK",
+    "quantityAvailable": 62,
+    "editionSize": 90,
+    "description": "180g vinyl in a gatefold sleeve.\nPressed at Nordsø Records.\nSecond pressing.",
+    "optionsTitle": null,
+    "options": [],
+    "images": [
+      {
+        "src": "/bandcamp/vulvatorious-vinyl-lp-black-1.jpg",
+        "width": 2384,
+        "height": 2400,
+        "source": "https://f4.bcbits.com/img/41784609_0.jpg",
+        "focus": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "src": "/bandcamp/vulvatorious-vinyl-lp-black-2.jpg",
+        "width": 2400,
+        "height": 2178,
+        "source": "https://f4.bcbits.com/img/41784657_0.jpg",
+        "focus": {
+          "x": 0.5,
+          "y": 0.4
+        }
+      }
+    ],
+    "date": "2024-02-13"
+  },
+  {
+    "slug": "vulvatorious-vinyl-lp-ltd-edition-blue-swirl",
+    "bandcampId": 1381951000,
+    "title": "Vulvatorious - Ltd edition - Blue Swirl",
+    "type": "Vinyl LP",
+    "album": "Vulvatorious",
+    "url": "https://vulvatorious.bandcamp.com/album/vulvatorious",
+    "sku": "V-V-VLEB",
+    "price": 300,
+    "currency": "DKK",
+    "quantityAvailable": 25,
+    "editionSize": 33,
+    "description": "180g vinyl in a gatefold sleeve.\nPressed at Nordsø Records.\nSecond pressing.\n\nPlease note: due to the nature of the manufacturing process, patterns and colours may vary slightly from the photos.",
+    "optionsTitle": null,
+    "options": [],
+    "images": [
+      {
+        "src": "/bandcamp/vulvatorious-vinyl-lp-ltd-edition-blue-swirl-1.jpg",
+        "width": 2400,
+        "height": 2400,
+        "source": "https://f4.bcbits.com/img/41047586_0.jpg",
+        "focus": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "src": "/bandcamp/vulvatorious-vinyl-lp-ltd-edition-blue-swirl-2.jpg",
+        "width": 2400,
+        "height": 1600,
+        "source": "https://f4.bcbits.com/img/41047597_0.jpg",
+        "focus": {
+          "x": 0.5,
+          "y": 0.4
+        }
+      }
+    ],
+    "date": "2025-09-18"
+  },
+  {
+    "slug": "vulvatorious-vinyl-lp-ltd-edition-red-orange-swirl",
+    "bandcampId": 3801059835,
+    "title": "Vulvatorious - Ltd edition - Red/Orange Swirl",
+    "type": "Vinyl LP",
+    "album": "Vulvatorious",
+    "url": "https://vulvatorious.bandcamp.com/album/vulvatorious",
+    "sku": "V-V-VLER",
+    "price": 300,
+    "currency": "DKK",
+    "quantityAvailable": 24,
+    "editionSize": 25,
+    "description": "180g vinyl in a gatefold sleeve.\nPressed at Nordsø Records.\nSecond pressing.\n\nPlease note: due to the nature of the manufacturing process, patterns and colours may vary slightly from the photos.",
+    "optionsTitle": null,
+    "options": [],
+    "images": [
+      {
+        "src": "/bandcamp/vulvatorious-vinyl-lp-ltd-edition-red-orange-swirl-1.jpg",
+        "width": 2400,
+        "height": 2400,
+        "source": "https://f4.bcbits.com/img/41047808_0.jpg",
+        "focus": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "src": "/bandcamp/vulvatorious-vinyl-lp-ltd-edition-red-orange-swirl-2.jpg",
+        "width": 2400,
+        "height": 1600,
+        "source": "https://f4.bcbits.com/img/41047811_0.jpg",
+        "focus": {
+          "x": 0.5,
+          "y": 0.4
+        }
+      }
+    ],
+    "date": "2025-09-18"
+  },
+  {
+    "slug": "vulvatorious-vinyl-lp-ltd-edition-red-brown-swirl",
+    "bandcampId": 2644923691,
+    "title": "Vulvatorious - Ltd edition - Red/Brown Swirl",
+    "type": "Vinyl LP",
+    "album": "Vulvatorious",
+    "url": "https://vulvatorious.bandcamp.com/album/vulvatorious",
+    "sku": "V-V-VLER-1",
+    "price": 300,
+    "currency": "DKK",
+    "quantityAvailable": 0,
+    "editionSize": 20,
+    "description": "180g vinyl in a gatefold sleeve. Red/brown like the squid.\nPressed at Nordsø Records.\nSecond pressing.\n\nPlease note: due to the nature of the manufacturing process, patterns and colours may vary slightly from the photos.",
+    "optionsTitle": null,
+    "options": [],
+    "images": [
+      {
+        "src": "/bandcamp/vulvatorious-vinyl-lp-ltd-edition-red-brown-swirl-1.jpg",
+        "width": 2400,
+        "height": 2400,
+        "source": "https://f4.bcbits.com/img/41047830_0.jpg",
+        "focus": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "src": "/bandcamp/vulvatorious-vinyl-lp-ltd-edition-red-brown-swirl-2.jpg",
+        "width": 2400,
+        "height": 1600,
+        "source": "https://f4.bcbits.com/img/41047833_0.jpg",
+        "focus": {
+          "x": 0.5,
+          "y": 0.4
+        }
+      }
+    ],
+    "date": "2025-09-18"
+  },
+  {
+    "slug": "vulvatorious-vinyl-lp-ultra-ltd-edition-green-white-swirl",
+    "bandcampId": 4076876464,
+    "title": "Vulvatorious - Ultra Ltd edition - Green/White Swirl",
+    "type": "Vinyl LP",
+    "album": "Vulvatorious",
+    "url": "https://vulvatorious.bandcamp.com/album/vulvatorious",
+    "sku": "V-V-VLEG",
+    "price": 350,
+    "currency": "DKK",
+    "quantityAvailable": 0,
+    "editionSize": 3,
+    "description": "180g vinyl in a gatefold sleeve.\nPressed at Nordsø Records.\nSecond pressing.\n\nPlease note: due to the nature of the manufacturing process, patterns and colours may vary slightly from the photos.",
+    "optionsTitle": null,
+    "options": [],
+    "images": [
+      {
+        "src": "/bandcamp/vulvatorious-vinyl-lp-ultra-ltd-edition-green-white-swirl-1.jpg",
+        "width": 2400,
+        "height": 2400,
+        "source": "https://f4.bcbits.com/img/41047960_0.jpg",
+        "focus": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "src": "/bandcamp/vulvatorious-vinyl-lp-ultra-ltd-edition-green-white-swirl-2.jpg",
+        "width": 2400,
+        "height": 1600,
+        "source": "https://f4.bcbits.com/img/41047969_0.jpg",
+        "focus": {
+          "x": 0.5,
+          "y": 0.4
+        }
+      }
+    ],
+    "date": "2025-09-18"
+  },
+  {
+    "slug": "vulvatorious-vinyl-lp-ultra-ltd-edition-solid-blue-swirl",
+    "bandcampId": 2480424626,
+    "title": "Vulvatorious - Ultra Ltd edition - Solid Blue Swirl",
+    "type": "Vinyl LP",
+    "album": "Vulvatorious",
+    "url": "https://vulvatorious.bandcamp.com/album/vulvatorious",
+    "sku": "V-V-VLES",
+    "price": 350,
+    "currency": "DKK",
+    "quantityAvailable": 0,
+    "editionSize": 5,
+    "description": "180g vinyl in a gatefold sleeve.\nPressed at Nordsø Records.\nSecond pressing.\n\nPlease note: due to the nature of the manufacturing process, patterns and colours may vary slightly from the photos.",
+    "optionsTitle": null,
+    "options": [],
+    "images": [
+      {
+        "src": "/bandcamp/vulvatorious-vinyl-lp-ultra-ltd-edition-solid-blue-swirl-1.jpg",
+        "width": 2400,
+        "height": 2400,
+        "source": "https://f4.bcbits.com/img/41047862_0.jpg",
+        "focus": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "src": "/bandcamp/vulvatorious-vinyl-lp-ultra-ltd-edition-solid-blue-swirl-2.jpg",
+        "width": 2400,
+        "height": 2400,
+        "source": "https://f4.bcbits.com/img/41047902_0.jpg",
+        "focus": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "src": "/bandcamp/vulvatorious-vinyl-lp-ultra-ltd-edition-solid-blue-swirl-3.jpg",
+        "width": 2400,
+        "height": 1600,
+        "source": "https://f4.bcbits.com/img/41047905_0.jpg",
+        "focus": {
+          "x": 0.5,
+          "y": 0.4
+        }
+      }
+    ],
+    "date": "2025-09-18"
+  },
+  {
+    "slug": "vulvatorious-vinyl-lp-ultra-ltd-edition-transparent-blue-swirl",
+    "bandcampId": 4055325147,
+    "title": "Vulvatorious - Ultra Ltd edition - Transparent Blue Swirl",
+    "type": "Vinyl LP",
+    "album": "Vulvatorious",
+    "url": "https://vulvatorious.bandcamp.com/album/vulvatorious",
+    "sku": "V-V-VLET",
+    "price": 350,
+    "currency": "DKK",
+    "quantityAvailable": 0,
+    "editionSize": 7,
+    "description": "180g vinyl in a gatefold sleeve.\nPressed at Nordsø Records.\nSecond pressing.\n\nPlease note: due to the nature of the manufacturing process, patterns and colours may vary slightly from the photos.",
+    "optionsTitle": null,
+    "options": [],
+    "images": [
+      {
+        "src": "/bandcamp/vulvatorious-vinyl-lp-ultra-ltd-edition-transparent-blue-swirl-1.jpg",
+        "width": 2400,
+        "height": 2400,
+        "source": "https://f4.bcbits.com/img/41047929_0.jpg",
+        "focus": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "src": "/bandcamp/vulvatorious-vinyl-lp-ultra-ltd-edition-transparent-blue-swirl-2.jpg",
+        "width": 2400,
+        "height": 1600,
+        "source": "https://f4.bcbits.com/img/41047936_0.jpg",
+        "focus": {
+          "x": 0.5,
+          "y": 0.4
+        }
+      }
+    ],
+    "date": "2025-09-18"
+  },
+  {
+    "slug": "vulvatorious-vinyl-lp-ultra-ltd-edition-mosaic",
+    "bandcampId": 3666772865,
+    "title": "Vulvatorious - Ultra Ltd edition - Mosaic",
+    "type": "Vinyl LP",
+    "album": "Vulvatorious",
+    "url": "https://vulvatorious.bandcamp.com/album/vulvatorious",
+    "sku": "V-V-VLEM",
+    "price": 350,
+    "currency": "DKK",
+    "quantityAvailable": 0,
+    "editionSize": 10,
+    "description": "180g vinyl in a gatefold sleeve.\nPressed at Nordsø Records.\nSecond pressing.\n\nPlease note: due to the nature of the manufacturing process, patterns and colours may vary slightly from the photos.",
+    "optionsTitle": null,
+    "options": [],
+    "images": [
+      {
+        "src": "/bandcamp/vulvatorious-vinyl-lp-ultra-ltd-edition-mosaic-1.jpg",
+        "width": 2400,
+        "height": 2400,
+        "source": "https://f4.bcbits.com/img/41047774_0.jpg",
+        "focus": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "src": "/bandcamp/vulvatorious-vinyl-lp-ultra-ltd-edition-mosaic-2.jpg",
+        "width": 2400,
+        "height": 1600,
+        "source": "https://f4.bcbits.com/img/41047776_0.jpg",
+        "focus": {
+          "x": 0.5,
+          "y": 0.4
+        }
+      }
+    ],
+    "date": "2025-09-18"
+  }
+]

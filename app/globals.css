@@ -9,6 +9,9 @@
  */
 html {
   font-size: clamp(100%, min(100vw / 90, 100vh / 45), 175%);
+  /* No rubber-band bounce past the top or bottom (macOS, iOS): it drags the page away from the
+     fixed backdrop and the pinned price bar, showing bare black behind them. */
+  overscroll-behavior: none;
 }
 
 body {
@@ -159,7 +162,10 @@ body {
   translate: calc(
       (var(--surge) * 5rem - var(--water-light-x, 0) * 1.375rem) * var(--reach)
     )
-    calc((var(--surge) * 5.9375rem - var(--water-light-y, 0) * 1.875rem) * var(--reach));
+    calc(
+      (var(--surge) * 5.9375rem - var(--water-light-y, 0) * 1.875rem) *
+        var(--reach)
+    );
   scale: calc(1 + var(--surge) * 0.18 * var(--reach));
   will-change: opacity, translate, scale;
 }
@@ -168,3 +174,13 @@ body {
 .logo-shadow-sharp {
   opacity: calc((var(--water-light, 0) - 0.45) * 1.6);
 }
+
+/*
+ * Sold-out merch (app/buy/page.tsx): the photo is colour-dodged into the sea behind it,
+ * so the backdrop burns through it and shifts as the water light moves.
+ */
+.sold-out-photo img:not(.sold-out-clear) {
+  mix-blend-mode: soft-light;
+}
+/* Hovering fades in a plain copy of the photo laid over it (.sold-out-clear), since the blend
+   mode itself cannot be faded. */

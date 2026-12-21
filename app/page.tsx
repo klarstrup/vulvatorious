@@ -1,5 +1,6 @@
 import { cacheLife } from "next/cache";
 import Image from "next/image";
+import Link from "next/link";
 import { Fragment } from "react";
 import vulvaVLogo from "../assets/vulvatorious_v_logo.png";
 import { secondsUntilCopenhagenMidnight, todayInCopenhagen } from "./dates";
@@ -41,13 +42,12 @@ export default async function Home() {
   const shows = upcoming ?? [];
 
   return (
-    // Spans the full screen width (cancelling the body's side padding) and clips sideways there,
-    // so the logo's shadow can drift off-screen without making the page wider than the screen
-    // (iOS Safari would zoom the whole page out to fit it).
-    <main className="-mx-10 px-20 py-10 overflow-x-clip h-full flex-1 flex flex-col items-center justify-center">
-      <div className="flex w-full flex-row-reverse items-center justify-evenly flex-wrap">
+    // Clips sideways, so the logo's shadow can drift off-screen without making the page wider
+    // than the screen (iOS Safari would zoom the whole page out to fit it).
+    <main className="px-10 py-10 overflow-x-clip h-full flex-1 flex flex-col items-center justify-center">
+      <div className="flex-1 flex w-full flex-row-reverse items-center justify-evenly flex-wrap">
         <div
-          className="relative w-[75vw] max-w-100 self-start"
+          className="relative w-[75vw] max-w-100"
           style={{ aspectRatio: `${vulvaVLogo.width} / ${vulvaVLogo.height}` }}
         >
           {LOGO_SHADOWS.map(({ blur, reach, sharp }) => (
@@ -77,105 +77,136 @@ export default async function Home() {
             className="absolute inset-0"
           />
         </div>
-        {shows.length ? (
-          <div
-            className="text-3xl text-center my-[4vh] flex-col flex gap-8 wrap-anywhere"
-            style={{
-              textShadow:
-                "0 0 2.5vh rgba(0, 0, 0, 1), 0 0 2.5vw rgba(0, 0, 0, 1)",
-            }}
-          >
-            {shows.map((show) => {
-              const title =
-                show.seriesName || (show.venue.id ? show.venue.name : null);
-              const others = otherPerformers(show);
-              const off = statusLabel(show);
-              return (
-                <div key={show.id} className="flex flex-col">
-                  <a
-                    target="_blank"
-                    href={show.uri}
-                    className={off ? "text-6xl line-through" : "text-6xl"}
-                  >
-                    <time
-                      title={[
-                        show.date,
-                        show.time,
-                        show.endDate && `– ${show.endDate}`,
-                      ]
-                        .filter(Boolean)
-                        .join(" ")}
-                      dateTime={show.datetime ?? show.date}
-                    >
-                      {/* A multi-day event shows its span: which day the band plays isn't known. */}
-                      {!show.endDate && show.date === todayInCopenhagen()
-                        ? "today"
-                        : showDates(show).map((part, i) => (
-                            // oxlint-disable-next-line react/no-array-index-key -- the two halves of one date
-                            <Fragment key={i}>
-                              {i ? <wbr /> : null}
-                              {part}
-                            </Fragment>
-                          ))}
-                    </time>
-                  </a>
-                  {off ? (
-                    <div className="text-2xl leading-none">{off}</div>
-                  ) : null}
-                  <a
-                    className="text-3xl leading-none"
-                    target="_blank"
-                    href={venueLink(show)}
-                  >
-                    <span>{title || show.city}</span>
-                    {title &&
-                    show.venue.city &&
-                    !title.includes(show.venue.city) ? (
-                      <>, {show.venue.city}</>
-                    ) : null}
-                  </a>
-                  {others.length > 0 &&
-                  !show.seriesName?.includes("Festival") ? (
-                    <div className="text-lg leading-none">
-                      with{" "}
-                      <span>
-                        {others.map((p, i, arr) => (
-                          <Fragment key={p.id}>
-                            {i === arr.length - 1 && arr.length > 1 ? (
-                              <> and </>
-                            ) : i ? (
-                              <>, </>
-                            ) : null}
-                            <a target="_blank" href={p.uri}>
-                              {p.name.replace(" (DK)", "")}
-                            </a>
-                          </Fragment>
-                        ))}
-                      </span>
-                    </div>
-                  ) : null}
-                  {show.ticketLink && !off ? (
+        {/* The left column, as tall as the page: the shows in the middle, the way to the shop
+            at the bottom, apart from them. */}
+        <div className="self-stretch flex flex-col items-center">
+          {shows.length ? (
+            <div
+              className="text-3xl text-center my-auto flex-col flex gap-8 wrap-anywhere"
+              style={{
+                textShadow:
+                  "0 0 2.5vh rgba(0, 0, 0, 1), 0 0 2.5vw rgba(0, 0, 0, 1)",
+              }}
+            >
+              {shows.map((show) => {
+                const title =
+                  show.seriesName || (show.venue.id ? show.venue.name : null);
+                const others = otherPerformers(show);
+                const off = statusLabel(show);
+                return (
+                  <div key={show.id} className="flex flex-col">
                     <a
                       target="_blank"
-                      className="leading-none"
-                      href={show.ticketLink}
-                      style={{ fontSize: "1.25em" }}
+                      href={show.uri}
+                      // Up to 60px, smaller on phones so a date range like 4.–6.3.2027 keeps to one line
+                      // in the column (the screen less 40px a side; such a date is about 5.4em).
+                      className={`group text-[min(3.75rem,calc((100vw-5rem)/5.5))] ${off ? "line-through" : ""}`}
                     >
-                      Get tickets
+                      <time
+                        title={[
+                          show.date,
+                          show.time,
+                          show.endDate && `– ${show.endDate}`,
+                        ]
+                          .filter(Boolean)
+                          .join(" ")}
+                        dateTime={show.datetime ?? show.date}
+                      >
+                        {/* A multi-day event shows its span: which day the band plays isn't known. */}
+                        <HoverBox>
+                          {!show.endDate && show.date === todayInCopenhagen()
+                            ? "today"
+                            : showDates(show).map((part, i) => (
+                                // oxlint-disable-next-line react/no-array-index-key -- the two halves of one date
+                                <Fragment key={i}>
+                                  {i ? <wbr /> : null}
+                                  {part}
+                                </Fragment>
+                              ))}
+                        </HoverBox>
+                      </time>
                     </a>
-                  ) : null}
-                </div>
-              );
-            })}
-            <script
-              type="application/ld+json"
-              dangerouslySetInnerHTML={{
-                __html: jsonLd(shows.map(musicEvent)),
-              }}
-            />
-          </div>
-        ) : null}
+                    {off ? (
+                      <div className="text-2xl leading-none">{off}</div>
+                    ) : null}
+                    <a
+                      className="group text-3xl leading-none"
+                      target="_blank"
+                      href={venueLink(show)}
+                    >
+                      <HoverBox>
+                        <span>{title || show.city}</span>
+                        {title &&
+                        show.venue.city &&
+                        !title.includes(show.venue.city) ? (
+                          <>, {show.venue.city}</>
+                        ) : null}
+                      </HoverBox>
+                    </a>
+                    {others.length > 0 &&
+                    !show.seriesName?.includes("Festival") ? (
+                      <div className="text-lg leading-none">
+                        with{" "}
+                        <span>
+                          {others.map((p, i, arr) => (
+                            <Fragment key={p.id}>
+                              {i === arr.length - 1 && arr.length > 1 ? (
+                                <> and </>
+                              ) : i ? (
+                                <>, </>
+                              ) : null}
+                              <a className="group" target="_blank" href={p.uri}>
+                                <HoverBox>
+                                  {p.name.replace(" (DK)", "")}
+                                </HoverBox>
+                              </a>
+                            </Fragment>
+                          ))}
+                        </span>
+                      </div>
+                    ) : null}
+                    {show.ticketLink && !off ? (
+                      <a
+                        target="_blank"
+                        className="group leading-none"
+                        href={show.ticketLink}
+                        style={{ fontSize: "1.25em" }}
+                      >
+                        <HoverBox>Get tickets</HoverBox>
+                      </a>
+                    ) : null}
+                  </div>
+                );
+              })}
+              <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                  __html: jsonLd(shows.map(musicEvent)),
+                }}
+              />
+            </div>
+          ) : null}
+          <Link
+            href="/buy"
+            // One line on phones too: "Buy Vulvatorious" is about 9.4em, in the column (the screen
+            // less 40px a side).
+            className={`group text-center text-[min(2.25rem,calc((100vw-5rem)/9.6))] md:text-5xl leading-none ${shows.length ? "mt-16" : "mt-auto"}`}
+          >
+            <HoverBox>Buy Vulvatorious</HoverBox>
+          </Link>
+        </div>
       </div>
     </main>
+  );
+}
+
+// Hovering a link fills its text white with the text black, a box to each line, as on the shop
+// pages; the black glow around the text goes while it is white. The text is a layer above the
+// boxes, so a line's box never covers the line above (the lines overlap a little).
+function HoverBox({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="-mx-1 px-1 box-decoration-clone transition-colors duration-300 group-hover:bg-white group-hover:text-black group-hover:[text-shadow:none]">
+      <span className="relative">{children}</span>
+    </span>
   );
 }
